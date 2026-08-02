@@ -1,0 +1,145 @@
+---
+/**
+ * V2-style ambient hero: still poster first, then a native scene video
+ * fades in (people/truck are in the plate — not DOM sprites sliding around).
+ */
+interface Props {
+  variant: "a" | "d";
+  alt: string;
+  class?: string;
+  style?: "photo" | "dither";
+  baseSrc?: string;
+}
+
+const {
+  variant,
+  alt,
+  class: className,
+  style = "dither",
+  baseSrc,
+} = Astro.props;
+
+const posters = {
+  a: "/images/lab-heroes/hero-split-a-dither-base.png",
+  d: "/images/lab-heroes/hero-split-d-dither-base-v2.png",
+} as const;
+
+const videos = {
+  // cache-bust when the ambient plate is re-encoded
+  a: "/video/lab-ambient-a-dither.mp4?v=2",
+  // D reuses A ambient until a D plate is generated
+  d: "/video/lab-ambient-a-dither.mp4?v=2",
+} as const;
+
+const poster = baseSrc ?? posters[variant];
+const videoSrc = videos[variant];
+---
+
+<div
+  class:list={[
+    "lab-dither",
+    `lab-dither--${variant}`,
+    `lab-dither--${style}`,
+    className,
+  ]}
+  data-lab-dither={variant}
+  data-lab-style={style}
+  aria-label={alt}
+  role="img"
+>
+  <img
+    class="lab-dither__base"
+    src={poster}
+    alt=""
+    width="1600"
+    height="900"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+
+  <video
+    class="lab-dither__video"
+    src={videoSrc}
+    poster={poster}
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="metadata"
+    aria-hidden="true"
+    data-hero-video
+    data-lab-hero-video
+  ></video>
+
+  {/* Extra dither veil (~20% stronger print texture) */}
+  <div class="lab-dither__grain" aria-hidden="true"></div>
+</div>
+
+<style>
+  .lab-dither {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #7fa8c8;
+  }
+
+  .lab-dither__base,
+  .lab-dither__video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .lab-dither__base {
+    z-index: 0;
+  }
+
+  .lab-dither__video {
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    /* Slow reveal — keep motion whispered over the still */
+    transition: opacity 1.2s ease;
+  }
+
+  :global(video.lab-dither__video.is-ready) {
+    /* Never fully replace the poster; soft ambient plate */
+    opacity: 0.55;
+  }
+
+  .lab-dither__grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    /* ~20% stronger than prior 0.12–0.16 veil */
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23eef1f5'/%3E%3Ccircle cx='1' cy='1' r='0.7' fill='%23061f30'/%3E%3Ccircle cx='3' cy='3' r='0.6' fill='%23061f30'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='transparent'/%3E%3Ccircle cx='2' cy='5' r='0.55' fill='%23061f30'/%3E%3Ccircle cx='6' cy='2' r='0.5' fill='%23061f30'/%3E%3C/svg%3E");
+    background-size:
+      4px 4px,
+      8px 8px;
+  }
+
+  .lab-dither--photo .lab-dither__grain {
+    opacity: 0.2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-dither__video {
+      display: none;
+    }
+  }
+</style>

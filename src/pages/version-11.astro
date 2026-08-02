@@ -1,0 +1,274 @@
+---
+/**
+ * Version 11 — daytime dithered select-service + mass-retail hero,
+ * with real path-door photography below.
+ */
+import HomepageContent from "@/components/HomepageContent.astro";
+import LabDitherHero from "@/components/LabDitherHero.astro";
+import { applicationHref } from "@/lib/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { labRealPhotos } from "@/data/labHeroes";
+
+const heroImage = "/images/lab-heroes/hero-split-a-dither-base.png";
+const heroAlt =
+  "Daytime dithered select-service hotel and blue-fascia big-box retailer with ambient scene motion";
+
+const pathDoorImages = [
+  {
+    src: labRealPhotos.hotelDoor.src,
+    alt: labRealPhotos.hotelDoor.alt,
+  },
+  {
+    src: labRealPhotos.retailDoor.src,
+    alt: labRealPhotos.retailDoor.alt,
+  },
+];
+---
+
+<BaseLayout
+  title="Your Business Capital, Covered"
+  description="Financing for hotel owners and consumer brands. Bridge provides direct lending and expert-led financing execution."
+  image={heroImage}
+  headerVariant="inverted"
+>
+  <header class="v11-hero" data-hero data-v11-hero>
+    <LabDitherHero
+      class="v11-hero__image"
+      variant="a"
+      style="dither"
+      baseSrc={heroImage}
+      alt={heroAlt}
+    />
+    <div class="v11-hero__overlay"></div>
+    <div class="v11-hero__sky">
+      <a
+        href={applicationHref("v11-sky")}
+        data-analytics="application_exit"
+        class="button button--primary v11-hero__sky-cta"
+      >
+        Request Financing
+      </a>
+    </div>
+    <div class="v11-hero__content">
+      <h1 class="display v11-hero__title v11-rv">
+        Your Business Capital, Covered
+      </h1>
+      <p class="lede v11-hero__lede v11-rv v11-d1">
+        Financing for hotel owners and consumer brands.
+      </p>
+      <div class="v11-hero__cue v11-rv v11-d2" aria-hidden="true">
+        <i></i>
+        <em>Scroll</em>
+      </div>
+    </div>
+  </header>
+
+  <HomepageContent
+    pathDoorImages={pathDoorImages}
+    pathDoorContrast="strong"
+    processCardImage={{
+      src: "/images/two-doors/two-doors-room.jpg",
+      alt: "Renovated select-service hotel room",
+    }}
+    documentaryImage={{
+      src: labRealPhotos.documentary.src,
+      alt: labRealPhotos.documentary.alt,
+    }}
+  />
+</BaseLayout>
+
+<style>
+  .v11-hero {
+    /* Optical center of the road / vanishing point in the hero plate */
+    --road-center: 51%;
+    position: relative;
+    display: flex;
+    min-height: calc(100dvh - 5.25rem);
+    overflow: hidden;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+  }
+
+  :global(.v11-hero__image),
+  :global(.v11-hero__image > img),
+  :global(.v11-hero__image .lab-dither__base),
+  :global(.v11-hero__image .lab-dither__video),
+  .v11-hero__overlay {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+  }
+
+  :global(.v11-hero__image) {
+    z-index: 0;
+  }
+
+  :global(.v11-hero__image > img),
+  :global(.v11-hero__image .lab-dither__base),
+  :global(.v11-hero__image .lab-dither__video) {
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .v11-hero__overlay {
+    z-index: 2;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 31, 48, 0.62) 0%,
+      rgba(6, 31, 48, 0.38) 18%,
+      rgba(6, 31, 48, 0.32) 36%,
+      rgba(6, 31, 48, 0.78) 68%,
+      rgba(6, 31, 48, 0.94) 100%
+    );
+  }
+
+  .v11-hero__sky {
+    position: absolute;
+    z-index: 4;
+    left: var(--road-center);
+    top: clamp(34%, 40vh, 46%);
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--gutter));
+  }
+
+  :global(.v11-hero__sky-cta) {
+    min-width: 12.5rem;
+    background: #005ef0;
+    border-color: #005ef0;
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(6, 31, 48, 0.35);
+  }
+
+  :global(.v11-hero__sky-cta:hover) {
+    background: #004bc7;
+    border-color: #004bc7;
+  }
+
+  .v11-hero__content {
+    position: absolute;
+    z-index: 4;
+    left: var(--road-center);
+    bottom: 0;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--gutter));
+    padding: 0 var(--gutter) clamp(2.5rem, 6vh, 4rem);
+    text-align: center;
+  }
+
+  .v11-hero__title {
+    color: var(--white);
+    white-space: nowrap;
+    text-wrap: nowrap;
+    font-size: clamp(1.55rem, 3.6vw, 3.35rem);
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 24px rgba(6, 31, 48, 0.55);
+  }
+
+  .v11-hero__lede {
+    max-width: none;
+    margin-inline: auto;
+    color: var(--inverse-85);
+  }
+
+  .v11-hero__cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .v11-hero__cue i {
+    display: block;
+    width: 1px;
+    height: 2.75rem;
+    background: var(--gold-rule);
+    transform-origin: top;
+  }
+
+  .v11-hero__cue em {
+    color: var(--inverse-85);
+    font-size: var(--type-label);
+    font-style: normal;
+    font-weight: 620;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .v11-rv {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s,
+      transform 0.6s;
+  }
+
+  :global(.v11-hero.is-live) .v11-rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.v11-hero.is-live) .v11-d1 {
+    transition-delay: 0.15s;
+  }
+
+  :global(.v11-hero.is-live) .v11-d2 {
+    transition-delay: 0.4s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.v11-hero.is-live) .v11-hero__cue i {
+      animation: 2.4s ease-in-out infinite v11-cue;
+    }
+
+    @keyframes v11-cue {
+      0%,
+      to {
+        opacity: 0.5;
+        transform: scaleY(0.55);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  @media (max-width: 47.5rem) {
+    .v11-hero__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(6, 31, 48, 0.66) 0%,
+        rgba(6, 31, 48, 0.4) 20%,
+        rgba(6, 31, 48, 0.34) 36%,
+        rgba(6, 31, 48, 0.84) 64%,
+        rgba(6, 31, 48, 0.95) 100%
+      );
+    }
+
+    .v11-hero__title {
+      font-size: clamp(1.15rem, 5.2vw, 1.7rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v11-rv {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

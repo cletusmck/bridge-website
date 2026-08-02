@@ -20,6 +20,8 @@ interface Props {
   processCardImage?: PathDoorImage | undefined;
   /** Optional realistic replacement for the customer documentary image. */
   documentaryImage?: PathDoorImage | undefined;
+  /** Stronger dim/overlay so busy photo doors keep white copy readable. */
+  pathDoorContrast?: "default" | "strong" | undefined;
 }
 
 const defaultPathDoorImages: PathDoorImage[] = [
@@ -46,7 +48,9 @@ const {
   pathDoorImages = defaultPathDoorImages,
   processCardImage = defaultProcessCardImage,
   documentaryImage = defaultDocumentaryImage,
+  pathDoorContrast = "default",
 } = Astro.props;
+const strongPathDoors = pathDoorContrast === "strong";
 
 const featuredStory = stories[0]!;
 const processResult = results[1]!;
@@ -57,7 +61,10 @@ const pathDescriptions = [
 const featuredQuote = featuredStory.quote.split(".")[0] + ".";
 ---
 
-<section class="doors-section" aria-labelledby="paths-title">
+<section
+  class:list={["doors-section", strongPathDoors && "doors-section--strong"]}
+  aria-labelledby="paths-title"
+>
   <div class="doors-section__intro">
     <p class="two-doors-kicker">What we finance</p>
     <h2 id="paths-title">Two kinds of builders.</h2>
@@ -238,6 +245,23 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     );
   }
 
+  .doors-section--strong :global(.path-door__image img) {
+    filter: brightness(0.72) saturate(0.85);
+    transform: scale(1.02);
+  }
+
+  .doors-section--strong .path-door__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 31, 48, 0.42) 0%,
+        rgba(6, 31, 48, 0.55) 35%,
+        rgba(6, 31, 48, 0.82) 68%,
+        rgba(6, 31, 48, 0.94) 100%
+      ),
+      rgba(6, 31, 48, 0.28);
+  }
+
   .path-door__content {
     position: relative;
     z-index: 1;
@@ -251,6 +275,11 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     line-height: 1.12;
   }
 
+  .doors-section--strong .path-door h3 {
+    color: var(--white);
+    text-shadow: 0 1px 12px rgba(6, 31, 48, 0.45);
+  }
+
   .path-door p {
     max-width: 40ch;
     margin: 0 0 1.125rem;
@@ -259,11 +288,20 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     line-height: 1.6;
   }
 
+  .doors-section--strong .path-door p {
+    color: rgba(243, 247, 251, 0.92);
+    text-shadow: 0 1px 10px rgba(6, 31, 48, 0.4);
+  }
+
   .path-door a {
     color: var(--text-inverse);
     font-size: 0.8125rem;
     font-weight: 620;
     text-decoration: none;
+  }
+
+  .doors-section--strong .path-door a {
+    text-shadow: 0 1px 10px rgba(6, 31, 48, 0.4);
   }
 
   .path-door a:hover {

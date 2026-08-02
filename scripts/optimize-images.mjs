@@ -38,6 +38,9 @@ const images = [
   "assets/images/wins/dog-sauce.png",
   "assets/images/wins/ice-cream.png",
   "assets/stories/triumph-hero-brand.png",
+  "assets/images/lab-photos/home2-hotel.png",
+  "assets/images/lab-photos/walmart-aisle.png",
+  "assets/images/lab-photos/dogsauce-dakota.png",
 ];
 const widths = [480, 800, 1200, 1600];
 
