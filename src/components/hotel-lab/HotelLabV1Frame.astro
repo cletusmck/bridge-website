@@ -1,0 +1,542 @@
+---
+/**
+ * Shared V1 frame for hotel breadth explorations:
+ * rotating funded-object hero + category ranges + close.
+ */
+import Action from "@/components/Action.astro";
+import HotelLabClose from "@/components/hotel-lab/HotelLabClose.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import {
+  closedHotelWins,
+  hotelProductRanges,
+  roleLabel,
+} from "@/data/hotelLabWins";
+import { getPath } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+interface Props {
+  title: string;
+  source: string;
+  showDefaultLedger?: boolean;
+}
+
+const { title, source, showDefaultLedger = false } = Astro.props;
+const path = getPath("hotel-financing");
+const wins = closedHotelWins.slice(0, 4);
+const heroSrc = wins[0]?.image ?? "/images/lab-photos/home2-hotel.png";
+---
+
+<BaseLayout
+  title={title}
+  description={path.description}
+  image={heroSrc}
+  headerVariant="over-hero"
+  noindex
+>
+  <header class="hf1-hero" data-hf1-hero data-hf1-rotator>
+    <div class="hf1-hero__media" aria-hidden="true">
+      {
+        wins.map((win, index) => (
+          <div
+            class:list={["hf1-hero__image", index === 0 && "is-active"]}
+            data-hf1-bg
+          >
+            <ResponsiveImage
+              class="hf1-hero__photo"
+              src={win.image}
+              alt=""
+              width={1600}
+              height={1000}
+              sizes="100vw"
+              fetchpriority={index === 0 ? "high" : "auto"}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+          </div>
+        ))
+      }
+    </div>
+    <div class="hf1-hero__overlay"></div>
+    <div class="hf1-hero__content">
+      <p class="eyebrow hf1-hero__eyebrow hf1-rv">Bridge · Hotel Financing</p>
+      <h1 class="display hf1-hero__title hf1-rv">Hotel Financing</h1>
+      <p class="lede hf1-hero__lede hf1-rv hf1-d1">{path.description}</p>
+
+      <div
+        class="hf1-object hf1-rv hf1-d2"
+        data-hf1-wins
+        aria-live="polite"
+        aria-label="Recent hotel financing wins"
+      >
+        {
+          wins.map((win, index) => (
+            <div
+              class:list={["hf1-win", index === 0 && "is-active"]}
+              data-hf1-win
+              aria-hidden={index === 0 ? "false" : "true"}
+            >
+              <p class="hf1-object__kicker">{win.category}</p>
+              <p class="hf1-object__amount">{win.amount}</p>
+              <p class="hf1-object__meta">{win.detail}</p>
+              <p class="hf1-object__role">
+                <i />
+                {roleLabel(win.role)}
+              </p>
+            </div>
+          ))
+        }
+        <div class="hf1-object__dots" aria-hidden="true">
+          {
+            wins.map((_, index) => (
+              <i class:list={[index === 0 && "is-on"]} data-hf1-dot />
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="hf1-hero__actions hf1-rv hf1-d3">
+        <Action
+          href={applicationHref(`${source}-hero`, "hotel-financing")}
+          variant="light"
+          arrow
+          analytics="application_exit">Get Started</Action
+        >
+        <Action href="#solutions" variant="outline">Explore solutions</Action>
+      </div>
+
+      <div class="hf1-cue hf1-rv hf1-d3" aria-hidden="true">
+        <i></i>
+        <em>Scroll</em>
+      </div>
+    </div>
+  </header>
+
+  <section id="solutions" class="section hf1-solutions">
+    <div class="container">
+      <p class="eyebrow">Financing solutions</p>
+      <h2 class="section-title">Capital aligned to the work.</h2>
+      <p class="hf1-solutions__sub">
+        Four paths. Capital sized to the work.
+      </p>
+      <div class="hf1-solutions__grid">
+        {
+          hotelProductRanges.map((product, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{product.title}</h3>
+              <p class="hf1-solutions__range">{product.range}</p>
+              <p class="hf1-solutions__desc">{product.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <HotelLabClose
+    source={source}
+    showLedger={showDefaultLedger}
+    showEligibility={true}
+    showFaq={true}
+  />
+</BaseLayout>
+
+<script>
+  const hero = document.querySelector("[data-hf1-rotator]");
+  if (hero) {
+    requestAnimationFrame(() => hero.classList.add("is-live"));
+
+    const slides = Array.from(hero.querySelectorAll("[data-hf1-win]"));
+    const backgrounds = Array.from(hero.querySelectorAll("[data-hf1-bg]"));
+    const dots = Array.from(hero.querySelectorAll("[data-hf1-dot]"));
+    let index = 0;
+
+    const show = (next) => {
+      slides[index]?.classList.remove("is-active");
+      slides[index]?.setAttribute("aria-hidden", "true");
+      backgrounds[index]?.classList.remove("is-active");
+      dots[index]?.classList.remove("is-on");
+      index = next;
+      slides[index]?.classList.add("is-active");
+      slides[index]?.setAttribute("aria-hidden", "false");
+      backgrounds[index]?.classList.add("is-active");
+      dots[index]?.classList.add("is-on");
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && slides.length > 1) {
+      window.setInterval(() => {
+        show((index + 1) % slides.length);
+      }, 7000);
+    }
+  }
+</script>
+
+<style is:global>
+  /* Shared frame styles — global so breadth pages inherit consistently. */
+  .hf1-hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100dvh - 5.25rem);
+    overflow: hidden;
+    align-items: flex-end;
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+  }
+
+  .hf1-hero__media,
+  .hf1-hero__image,
+  .hf1-hero__photo,
+  .hf1-hero__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hf1-hero__media {
+    z-index: 0;
+  }
+
+  .hf1-hero__image {
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  .hf1-hero__image.is-active {
+    opacity: 1;
+  }
+
+  .hf1-hero__photo,
+  .hf1-hero__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hf1-hero__overlay {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(4 17 42 / 88%) 0%,
+        rgb(4 17 42 / 72%) 28%,
+        rgb(4 17 42 / 38%) 52%,
+        rgb(4 17 42 / 10%) 72%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--navy-overlay-40) 0%,
+        var(--navy-overlay-52) 42%,
+        var(--navy-overlay-90) 78%,
+        var(--navy-overlay-96) 100%
+      );
+  }
+
+  .hf1-hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 42rem);
+    padding: 0 var(--gutter) clamp(2.5rem, 6vh, 4.5rem);
+  }
+
+  .hf1-hero__eyebrow {
+    color: var(--text-inverse-muted);
+  }
+
+  .hf1-hero__title {
+    color: var(--text-inverse);
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .hf1-hero__lede {
+    max-width: 40ch;
+    color: var(--inverse-85);
+  }
+
+  .hf1-object {
+    position: relative;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gold-rule);
+    max-width: 28rem;
+    min-height: 9.5rem;
+  }
+
+  .hf1-win {
+    position: absolute;
+    inset: 1.25rem 0 auto 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 1.1s ease,
+      transform 1.1s ease;
+    pointer-events: none;
+  }
+
+  .hf1-win.is-active {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .hf1-object__dots {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .hf1-object__dots i {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: rgb(243 247 251 / 28%);
+  }
+
+  .hf1-object__dots i.is-on {
+    background: var(--gold-500);
+  }
+
+  .hf1-object__kicker {
+    margin: 0;
+    color: var(--text-inverse-muted);
+    font-size: var(--type-label);
+    font-weight: 640;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .hf1-object__amount {
+    margin: 0.35rem 0 0.25rem;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .hf1-object__meta {
+    margin: 0;
+    color: var(--inverse-82);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .hf1-object__role {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.85rem 0 0;
+    color: var(--text-inverse-muted);
+    font-size: var(--type-label);
+    font-weight: 640;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hf1-object__role i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--gold-500);
+  }
+
+  .hf1-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .hf1-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .hf1-cue i {
+    display: block;
+    width: 1px;
+    height: 2.5rem;
+    background: var(--gold-rule);
+    transform-origin: top;
+  }
+
+  .hf1-cue em {
+    color: var(--inverse-85);
+    font-size: var(--type-label);
+    font-style: normal;
+    font-weight: 620;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .hf1-rv {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s,
+      transform 0.6s;
+  }
+
+  .hf1-hero.is-live .hf1-rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hf1-hero.is-live .hf1-d1 {
+    transition-delay: 0.12s;
+  }
+  .hf1-hero.is-live .hf1-d2 {
+    transition-delay: 0.28s;
+  }
+  .hf1-hero.is-live .hf1-d3 {
+    transition-delay: 0.42s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hf1-hero.is-live .hf1-cue i {
+      animation: 2.4s ease-in-out infinite hf1-cue;
+    }
+    @keyframes hf1-cue {
+      0%,
+      to {
+        opacity: 0.5;
+        transform: scaleY(0.55);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  .hf1-solutions {
+    background: var(--surface-page);
+  }
+
+  .hf1-solutions .section-title {
+    margin-top: 0.75rem;
+  }
+
+  .hf1-solutions__sub {
+    max-width: 52ch;
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .hf1-solutions__grid {
+    display: grid;
+    margin-top: 3rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  .hf1-solutions article > span {
+    color: var(--blue-700);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .hf1-solutions h3 {
+    margin: 0.85rem 0 0;
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .hf1-solutions__range {
+    margin: 0.35rem 0 0.85rem;
+    color: var(--slate-600);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .hf1-solutions__desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 60rem) {
+    .hf1-solutions__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .hf1-solutions__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hf1-rv,
+    .hf1-win,
+    .hf1-hero__image {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Shared breadth section chrome */
+  .hf-breadth {
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+    padding: var(--section-space-compact) 0;
+    overflow: hidden;
+  }
+
+  .hf-breadth__head {
+    padding: 0 var(--gutter);
+    max-width: var(--container);
+    margin: 0 auto 2rem;
+  }
+
+  .hf-breadth__head .eyebrow {
+    color: var(--text-inverse-muted);
+  }
+
+  .hf-breadth__title {
+    margin: 0.5rem 0 0.65rem;
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .hf-breadth__title em {
+    font-style: normal;
+    color: var(--gold-500);
+  }
+
+  .hf-breadth__sub {
+    margin: 0;
+    max-width: 48ch;
+    color: var(--inverse-82);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+</style>

@@ -1,0 +1,236 @@
+---
+import {
+  defaultLabHeroId,
+  labHeroSplits,
+  labHotelDoors,
+  labRetailDoors,
+} from "@/data/labHeroes";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab hero variations · select-service + mass retail</title>
+    <style>
+      :root {
+        --navy: #061f30;
+        --ink: rgba(244, 242, 239, 0.72);
+        --line: rgba(244, 242, 239, 0.16);
+        --blue: #005ef0;
+        --card: rgba(255, 255, 255, 0.04);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background: var(--navy);
+        color: #f4f2ef;
+        padding: clamp(1.25rem, 3vw, 2.5rem);
+      }
+      a { color: inherit; }
+      header { max-width: 72rem; margin: 0 auto 2rem; }
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 0.75rem;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        letter-spacing: -0.03em;
+        margin: 0 0 0.75rem;
+      }
+      .lede {
+        max-width: 62ch;
+        color: var(--ink);
+        line-height: 1.55;
+        margin: 0 0 1.25rem;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1rem;
+        font-size: 0.9rem;
+      }
+      .nav a {
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 94, 240, 0.5);
+        padding-bottom: 1px;
+      }
+      section {
+        max-width: 72rem;
+        margin: 0 auto 2.75rem;
+      }
+      h2 {
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0 0 1rem;
+        color: rgba(244, 242, 239, 0.88);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      @media (min-width: 900px) {
+        .doors { grid-template-columns: 1fr 1fr; }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .card.is-default { border-color: var(--blue); }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #0b2a3d;
+      }
+      .meta { padding: 1rem 1.1rem 1.15rem; }
+      .meta strong { display: block; margin-bottom: 0.35rem; }
+      .meta p {
+        margin: 0 0 0.9rem;
+        color: var(--ink);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .actions a {
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 650;
+        padding: 0.45rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .actions a.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9ec1ff;
+        margin-bottom: 0.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Design lab</p>
+      <h1>Hero & door image variations</h1>
+      <p class="lede">
+        Left should read as mid-tier select-service hospitality (Tru / Home2
+        category, not luxury). Right should read as mass retail our consumer
+        brands supply into, with delivery energy — recognizably Walmart / Sam&rsquo;s /
+        Costco / Target category, never an actual brand. A/D now include
+        daytime Walmart-blue stills (no logo) with subtle motion, plus daytime dither + motion variants.
+      </p>
+      <nav class="nav" aria-label="Lab">
+        <a href="/lab">Lab home</a>
+        <a href={`/lab/version-4?hero=${defaultLabHeroId}`}>Open V4 with default</a>
+        <a href={`/lab/version-7?hero=${defaultLabHeroId}`}>Open V7 with default</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Split heroes (full header)</h2>
+      <div class="grid">
+        {
+          labHeroSplits.map((hero) => (
+            <article
+              class:list={["card", { "is-default": hero.id === defaultLabHeroId }]}
+            >
+              <img src={hero.src} alt={hero.alt} loading="lazy" />
+              <div class="meta">
+                {hero.id === defaultLabHeroId && (
+                  <span class="badge">Current default</span>
+                )}
+                {hero.ditherVariant && (
+                  <span class="badge">
+                    {hero.motionStyle === "photo"
+                      ? "Daytime + motion"
+                      : "Daytime dither + motion"}
+                  </span>
+                )}
+                <strong>{hero.title}</strong>
+                <p>{hero.note}</p>
+                <div class="actions">
+                  <a class="primary" href={`/lab/version-4?hero=${hero.id}`}>
+                    Preview on V4
+                  </a>
+                  <a class="primary" href={`/lab/version-7?hero=${hero.id}`}>
+                    Preview on V7
+                  </a>
+                  <a href={hero.src} target="_blank" rel="noopener">
+                    Open raw
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Door crops · hotel (left)</h2>
+      <div class="grid doors">
+        {
+          labHotelDoors.map((img) => (
+            <article class="card">
+              <img src={img.src} alt={img.alt} loading="lazy" />
+              <div class="meta">
+                <strong>{img.title}</strong>
+                <p>{img.note}</p>
+                <div class="actions">
+                  <a href={img.src} target="_blank" rel="noopener">
+                    Open raw
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Door crops · mass retail + truck (right)</h2>
+      <div class="grid doors">
+        {
+          labRetailDoors.map((img) => (
+            <article class="card">
+              <img src={img.src} alt={img.alt} loading="lazy" />
+              <div class="meta">
+                <strong>{img.title}</strong>
+                <p>{img.note}</p>
+                <div class="actions">
+                  <a href={img.src} target="_blank" rel="noopener">
+                    Open raw
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </body>
+</html>

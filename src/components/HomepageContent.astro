@@ -20,8 +20,12 @@ interface Props {
   processCardImage?: PathDoorImage | undefined;
   /** Optional realistic replacement for the customer documentary image. */
   documentaryImage?: PathDoorImage | undefined;
-  /** Stronger dim/overlay so busy photo doors keep white copy readable. */
-  pathDoorContrast?: "default" | "strong" | undefined;
+  /**
+   * Financed section treatment.
+   * - default: standard ledger
+   * - archive: featured closings + scale aside + “View the full book”
+   */
+  financedVariant?: "default" | "archive";
 }
 
 const defaultPathDoorImages: PathDoorImage[] = [
@@ -48,9 +52,8 @@ const {
   pathDoorImages = defaultPathDoorImages,
   processCardImage = defaultProcessCardImage,
   documentaryImage = defaultDocumentaryImage,
-  pathDoorContrast = "default",
+  financedVariant = "default",
 } = Astro.props;
-const strongPathDoors = pathDoorContrast === "strong";
 
 const featuredStory = stories[0]!;
 const processResult = results[1]!;
@@ -59,12 +62,11 @@ const pathDescriptions = [
   "Direct financing for inventory, orders, receivables, working capital and acquisitions.",
 ];
 const featuredQuote = featuredStory.quote.split(".")[0] + ".";
+const isArchiveFinanced = financedVariant === "archive";
+const archiveResults = results.slice(0, 4);
 ---
 
-<section
-  class:list={["doors-section", strongPathDoors && "doors-section--strong"]}
-  aria-labelledby="paths-title"
->
+<section class="doors-section" aria-labelledby="paths-title">
   <div class="doors-section__intro">
     <p class="two-doors-kicker">What we finance</p>
     <h2 id="paths-title">Two kinds of builders.</h2>
@@ -91,13 +93,44 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
   }
 </section>
 
-<section class="two-doors-section successes" aria-labelledby="successes-title">
-  <p class="two-doors-kicker">Successes</p>
-  <h2 id="successes-title">Financed.</h2>
-  <p class="two-doors-subtitle">
-    Real businesses. Real results. Capital provided and secured by Bridge.
-  </p>
-  <ResultsLedger results={results} />
+<section
+  class:list={["two-doors-section", "successes", isArchiveFinanced && "successes--archive"]}
+  aria-labelledby="successes-title"
+>
+  {
+    isArchiveFinanced ? (
+      <>
+        <div class="successes__top">
+          <div class="successes__copy">
+            <p class="two-doors-kicker">Successes</p>
+            <h2 id="successes-title">Financed.</h2>
+            <p class="two-doors-subtitle">
+              Featured closings. The full book lives in Success Stories.
+            </p>
+          </div>
+          <aside class="successes__scale" aria-label="Scale">
+            <strong>$1B+</strong>
+            <span>
+              Capital provided and secured for hundreds of businesses
+            </span>
+          </aside>
+        </div>
+        <ResultsLedger results={archiveResults} />
+        <a class="successes__book" href="/success-stories">
+          View the full book →
+        </a>
+      </>
+    ) : (
+      <>
+        <p class="two-doors-kicker">Successes</p>
+        <h2 id="successes-title">Financed.</h2>
+        <p class="two-doors-subtitle">
+          Real businesses. Real results. Capital provided and secured by Bridge.
+        </p>
+        <ResultsLedger results={results} />
+      </>
+    )
+  }
 </section>
 
 <section
@@ -234,23 +267,12 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
 
   :global(.path-door__image img) {
     object-fit: cover;
-  }
-
-  .path-door__overlay {
-    background: linear-gradient(
-      180deg,
-      var(--navy-overlay-14) 0%,
-      var(--navy-overlay-42) 48%,
-      var(--navy-overlay-90) 100%
-    );
-  }
-
-  .doors-section--strong :global(.path-door__image img) {
+    /* Keep photos present but quiet behind copy */
     filter: brightness(0.72) saturate(0.85);
     transform: scale(1.02);
   }
 
-  .doors-section--strong .path-door__overlay {
+  .path-door__overlay {
     background:
       linear-gradient(
         180deg,
@@ -273,9 +295,6 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     font-weight: 650;
     letter-spacing: -0.018em;
     line-height: 1.12;
-  }
-
-  .doors-section--strong .path-door h3 {
     color: var(--white);
     text-shadow: 0 1px 12px rgba(6, 31, 48, 0.45);
   }
@@ -283,13 +302,9 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
   .path-door p {
     max-width: 40ch;
     margin: 0 0 1.125rem;
-    color: var(--inverse-82);
+    color: rgba(243, 247, 251, 0.92);
     font-size: 0.90625rem;
     line-height: 1.6;
-  }
-
-  .doors-section--strong .path-door p {
-    color: rgba(243, 247, 251, 0.92);
     text-shadow: 0 1px 10px rgba(6, 31, 48, 0.4);
   }
 
@@ -298,9 +313,6 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     font-size: 0.8125rem;
     font-weight: 620;
     text-decoration: none;
-  }
-
-  .doors-section--strong .path-door a {
     text-shadow: 0 1px 10px rgba(6, 31, 48, 0.4);
   }
 
@@ -315,6 +327,56 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
 
   .successes h2 {
     margin-bottom: 0.25rem;
+  }
+
+  .successes--archive .successes__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    margin-bottom: 0.25rem;
+  }
+
+  .successes--archive .successes__copy .two-doors-subtitle {
+    margin-bottom: 0;
+  }
+
+  .successes__scale {
+    border-left: 1px solid var(--line-200);
+    padding-left: 1.35rem;
+  }
+
+  .successes__scale strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ink-900);
+  }
+
+  .successes__scale span {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--text-secondary-strong);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .successes__book {
+    display: inline-flex;
+    margin-top: 1.5rem;
+    color: var(--blue-700);
+    font-size: 0.975rem;
+    font-weight: 680;
+    text-decoration: none;
+  }
+
+  .successes__book:hover {
+    color: var(--blue-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .process-section {
@@ -500,6 +562,17 @@ const featuredQuote = featuredStory.quote.split(".")[0] + ".";
     :global(.documentary__image) {
       height: 18.75rem;
       min-height: 18.75rem;
+    }
+
+    .successes--archive .successes__top {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .successes__scale {
+      border-left: 0;
+      border-top: 1px solid var(--line-200);
+      padding: 1rem 0 0;
     }
   }
 

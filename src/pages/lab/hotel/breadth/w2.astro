@@ -1,0 +1,116 @@
+---
+/** W2 — Full Ledger under $500M */
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import { hotelWinCards } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Full Ledger" source="hotel-breadth-w2">
+  <section class="hf-breadth w2" aria-labelledby="breadth-title">
+    <div class="hf-breadth__head">
+      <p class="eyebrow">2025 results</p>
+      <h2 id="breadth-title" class="hf-breadth__title">
+        Over <em>$500M</em> closed in 2025
+      </h2>
+      <p class="hf-breadth__sub">
+        Every hotel financing below — capital provided and secured by Bridge.
+      </p>
+    </div>
+
+    <div class="container w2-ledger">
+      <div class="w2-ledger__head" aria-hidden="true">
+        <span></span>
+        <span>Deal</span>
+        <span>Amount</span>
+        <span>Bridge’s role</span>
+        <span>Status</span>
+      </div>
+      {
+        hotelWinCards.map((win) => (
+          <article class="w2-ledger__row">
+            <ResponsiveImage
+              class="w2-ledger__img"
+              src={win.image}
+              alt=""
+              width={800}
+              height={500}
+              sizes="56px"
+            />
+            <div>
+              <strong>{win.brand ?? win.category}</strong>
+              <span>{win.category}</span>
+            </div>
+            <p class="w2-amt">{win.amount}</p>
+            <p>{win.role}</p>
+            <p class="w2-status">{win.status}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .w2-ledger {
+    overflow-x: auto;
+  }
+
+  .w2-ledger__head,
+  .w2-ledger__row {
+    display: grid;
+    min-width: 42rem;
+    align-items: center;
+    grid-template-columns: 3.5rem 1.4fr 0.9fr 1.2fr 0.7fr;
+    gap: 1rem;
+    padding: 0.85rem 0;
+  }
+
+  .w2-ledger__head {
+    color: var(--text-inverse-muted);
+    font-size: 0.6rem;
+    font-weight: 640;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--inverse-16);
+  }
+
+  .w2-ledger__row {
+    border-bottom: 1px solid var(--inverse-14);
+  }
+
+  :global(.w2-ledger__img),
+  :global(.w2-ledger__img img) {
+    width: 3.25rem;
+    height: 2.25rem;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .w2-ledger__row strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.95rem;
+  }
+
+  .w2-ledger__row span,
+  .w2-ledger__row p {
+    margin: 0;
+    color: var(--inverse-82);
+    font-size: 0.8125rem;
+  }
+
+  .w2-amt {
+    color: var(--white) !important;
+    font-family: var(--font-display);
+    font-size: 1.05rem !important;
+    font-weight: 560;
+  }
+
+  .w2-status {
+    color: var(--gold-500) !important;
+    font-size: 0.7rem !important;
+    font-weight: 640;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+</style>

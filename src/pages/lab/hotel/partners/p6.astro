@@ -1,0 +1,85 @@
+---
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelPartners } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Named Partners" source="hotel-partners-p6">
+  <section class="hf-partners hf-partners--named" aria-label="Hospitality brand partners">
+    <div class="container hf-partners__named">
+      <div>
+        <p class="eyebrow">Official financing partner</p>
+        <h2 class="hf-partners__title">The brands. The capital. One desk.</h2>
+      </div>
+      <div>
+        <p class="hf-partners__names">
+          {hotelPartners.map((p) => p.name).join(" · ")}
+        </p>
+        <p class="hf-partners__sub">
+          The official capital partner for the leading hospitality brands —
+          so owners start inside today&rsquo;s underwriting reality.
+        </p>
+        <ul class="hf-partners__mini" aria-hidden="true">
+          {hotelPartners.map((p) => (
+            <li><img src={p.src} alt="" height="28" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .hf-partners--named {
+    background: var(--surface-page);
+    padding: var(--section-space-compact) 0;
+    border-top: var(--border-hairline);
+  }
+  .hf-partners__named {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .hf-partners__title {
+    margin: 0.65rem 0 0;
+    max-width: 12ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.85rem);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+  .hf-partners__names {
+    margin: 0 0 1rem;
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+  }
+  .hf-partners__sub {
+    margin: 0 0 1.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+  .hf-partners__mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hf-partners__mini img {
+    height: 1.5rem;
+    width: auto;
+    opacity: 0.7;
+    filter: grayscale(1);
+  }
+  @media (max-width: 48rem) {
+    .hf-partners__named { grid-template-columns: 1fr; }
+  }
+</style>

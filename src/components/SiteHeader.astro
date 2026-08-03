@@ -9,9 +9,11 @@ interface Props {
    * "over-hero" — light chrome over full-bleed heroes; frosted glass after scroll.
    */
   variant?: "default" | "inverted" | "over-hero";
+  /** Sticky header CTA label. */
+  ctaLabel?: string;
 }
 
-const { variant = "default" } = Astro.props;
+const { variant = "default", ctaLabel = "Get Started" } = Astro.props;
 const pathname = Astro.url.pathname;
 const nav = [
   { href: "/hotel-financing", label: "Hotel Financing" },
@@ -20,7 +22,7 @@ const nav = [
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About" },
 ];
-const versions = Array.from({ length: 10 }, (_, index) => index + 2).map(
+const versions = [...Array.from({ length: 10 }, (_, index) => index + 2), 13, 14].map(
   (n) => ({
     href: `/version-${n}`,
     label: `V${n}`,
@@ -87,7 +89,7 @@ const ctaVariant = isInverted ? "primary" : "light";
         variant={ctaVariant}
         analytics="application_exit"
       >
-        Get Started
+        {ctaLabel}
       </Action>
     </div>
 
@@ -122,7 +124,7 @@ const ctaVariant = isInverted ? "primary" : "light";
           }
         </div>
         <Action href={applicationHref("mobile-menu")} variant={ctaVariant}
-          >Get Started</Action
+          >{ctaLabel}</Action
         >
       </nav>
     </details>

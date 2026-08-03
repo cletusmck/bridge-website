@@ -1,0 +1,219 @@
+---
+/**
+ * Hotel Financing Lab · V2 — Milestone Line
+ * Construction hero + gold process line, solutions as hairline rows.
+ */
+import Action from "@/components/Action.astro";
+import HotelLabClose from "@/components/hotel-lab/HotelLabClose.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import { getPath } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+const path = getPath("hotel-financing");
+const heroSrc = "/images/brand/hotel-construction-sunrise.png";
+const heroAlt = "Hotel under construction at sunrise";
+---
+
+<BaseLayout
+  title="Hotel Financing — Milestone Line"
+  description={path.description}
+  image={heroSrc}
+  headerVariant="over-hero"
+  noindex
+>
+  <header class="hf2-hero">
+    <ResponsiveImage
+      class="hf2-hero__image"
+      src={heroSrc}
+      alt={heroAlt}
+      width={1600}
+      height={1000}
+      sizes="100vw"
+      fetchpriority="high"
+    />
+    <div class="hf2-hero__overlay"></div>
+    <div class="hf2-hero__content">
+      <p class="eyebrow">Bridge · For owners and developers</p>
+      <h1 class="display">From plan to funded progress.</h1>
+      <p class="lede">{path.description}</p>
+      <div class="hf2-hero__actions">
+        <Action
+          href={applicationHref("hotel-lab-v2-hero", "hotel-financing")}
+          variant="light"
+          arrow
+          analytics="application_exit">Get Started</Action
+        >
+        <Action href="#path" variant="outline">See the path</Action>
+      </div>
+    </div>
+  </header>
+
+  <section id="path" class="section hf2-path">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">A clear financing path.</h2>
+      <p class="hf2-sub">
+        Bridge evaluates, structures, and provides or secures capital so the
+        project can move.
+      </p>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section id="solutions" class="section hf2-solutions">
+    <div class="container hf2-solutions__layout">
+      <div>
+        <p class="eyebrow">Financing solutions</p>
+        <h2 class="section-title">What we finance.</h2>
+      </div>
+      <ol class="hf2-rows">
+        {
+          path.products.map((product, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <HotelLabClose source="hotel-lab-v2" />
+</BaseLayout>
+
+<style>
+  .hf2-hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100dvh - 5.25rem);
+    overflow: hidden;
+    align-items: flex-end;
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+  }
+
+  :global(.hf2-hero__image),
+  .hf2-hero__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.hf2-hero__image img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .hf2-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      var(--navy-overlay-42) 0%,
+      var(--navy-overlay-52) 40%,
+      var(--navy-overlay-94) 100%
+    );
+  }
+
+  .hf2-hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 40rem);
+    padding: 0 var(--gutter) clamp(2.75rem, 7vh, 4.75rem);
+  }
+
+  .hf2-hero .display {
+    color: var(--text-inverse);
+    margin: 0.5rem 0 0.85rem;
+  }
+
+  .hf2-hero .lede {
+    max-width: 40ch;
+    color: var(--inverse-85);
+  }
+
+  .hf2-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .hf2-path {
+    background: var(--surface-page);
+  }
+
+  .hf2-sub {
+    max-width: 52ch;
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .hf2-solutions {
+    background: var(--surface-raised);
+    border-top: var(--border-hairline);
+  }
+
+  .hf2-solutions__layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.85fr) 1.4fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .hf2-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hf2-rows li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-top: var(--border-hairline);
+  }
+
+  .hf2-rows li:last-child {
+    border-bottom: var(--border-hairline);
+  }
+
+  .hf2-rows span {
+    color: var(--gold-500);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    padding-top: 0.15rem;
+  }
+
+  .hf2-rows h3 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+  }
+
+  .hf2-rows p {
+    margin: 0;
+    max-width: 48ch;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 48rem) {
+    .hf2-solutions__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+/**
+ * Shared closing sections for hotel financing lab options.
+ * Keep product/hero composition unique per option; reuse this for rhythm.
+ */
+import FinalCta from "@/components/FinalCta.astro";
+import ResultsLedger from "@/components/ResultsLedger.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { getPath, results } from "@/data/site";
+
+interface Props {
+  showLedger?: boolean;
+  showEligibility?: boolean;
+  showFaq?: boolean;
+  source: string;
+}
+
+const {
+  showLedger = true,
+  showEligibility = true,
+  showFaq = true,
+  source,
+} = Astro.props;
+
+const path = getPath("hotel-financing");
+const hotelResults = results.filter((r) =>
+  r.category.toLowerCase().includes("hotel"),
+);
+---
+
+{
+  showLedger && (
+    <section class="section hotel-close__ledger">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Recent hotel financing"
+          title="Financed."
+        />
+        <p class="hotel-close__sub">
+          Real properties. Capital provided and secured by Bridge.
+        </p>
+        <ResultsLedger results={hotelResults} />
+      </div>
+    </section>
+  )
+}
+
+{
+  showEligibility && (
+    <section class="section hotel-close__eligibility">
+      <div class="container hotel-close__eligibility-grid">
+        <SectionHeading
+          eyebrow="A strong starting point"
+          title="What helps us evaluate your request."
+          theme="dark"
+        />
+        <ul>
+          {path.eligibility.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+{
+  showFaq && (
+    <section class="section hotel-close__faq">
+      <div class="container hotel-close__faq-grid">
+        <SectionHeading
+          eyebrow="Common questions"
+          title="Good financing starts with clarity."
+        />
+        <div>
+          {path.faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<FinalCta
+  source={source}
+  financing="hotel-financing"
+  title="Move your hotel project forward."
+  description="Share the opportunity with Bridge and see whether there is a financing path."
+/>
+
+<style>
+  .hotel-close__ledger {
+    background: var(--surface-page);
+  }
+
+  .hotel-close__sub {
+    max-width: 48ch;
+    margin: 0.75rem 0 2rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .hotel-close__eligibility {
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+  }
+
+  .hotel-close__eligibility-grid,
+  .hotel-close__faq-grid {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .hotel-close__eligibility ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hotel-close__eligibility li {
+    position: relative;
+    border-bottom: 1px solid var(--inverse-16);
+    padding: 1.25rem 0 1.25rem 2rem;
+  }
+
+  .hotel-close__eligibility li::before {
+    position: absolute;
+    top: 1.55rem;
+    left: 0;
+    color: var(--gold-500);
+    content: "✓";
+  }
+
+  .hotel-close__faq {
+    border-top: var(--border-hairline);
+    background: var(--surface-raised);
+  }
+
+  .hotel-close__faq details {
+    border-bottom: var(--border-hairline);
+    padding-block: 1.25rem;
+  }
+
+  .hotel-close__faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .hotel-close__faq details p {
+    margin: 1rem 0 0;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 48rem) {
+    .hotel-close__eligibility-grid,
+    .hotel-close__faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

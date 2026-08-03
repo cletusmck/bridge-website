@@ -1,7 +1,7 @@
 ---
 /**
- * Version 11 — daytime dithered select-service + mass-retail hero,
- * with real path-door photography below.
+ * Version 11 — static daytime dithered hero (guests + shoppers),
+ * with only subtle cloud drift; real path-door photos below.
  */
 import HomepageContent from "@/components/HomepageContent.astro";
 import LabDitherHero from "@/components/LabDitherHero.astro";
@@ -9,9 +9,9 @@ import { applicationHref } from "@/lib/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { labRealPhotos } from "@/data/labHeroes";
 
-const heroImage = "/images/lab-heroes/hero-split-a-dither-base.png";
+const heroImage = "/images/lab-heroes/hero-split-a-people-base.png";
 const heroAlt =
-  "Daytime dithered select-service hotel and blue-fascia big-box retailer with ambient scene motion";
+  "Daytime dithered hotel with guests and luggage on the left and shoppers with bags at a blue-fascia store on the right";
 
 const pathDoorImages = [
   {
@@ -23,6 +23,7 @@ const pathDoorImages = [
     alt: labRealPhotos.retailDoor.alt,
   },
 ];
+
 ---
 
 <BaseLayout
@@ -37,18 +38,27 @@ const pathDoorImages = [
       variant="a"
       style="dither"
       baseSrc={heroImage}
+      videoSrc={false}
       alt={heroAlt}
     />
+    <div class="v11-hero__clouds" aria-hidden="true">
+      <span class="v11-hero__cloud v11-hero__cloud--a"></span>
+      <span class="v11-hero__cloud v11-hero__cloud--b"></span>
+      <span class="v11-hero__cloud v11-hero__cloud--c"></span>
+    </div>
     <div class="v11-hero__overlay"></div>
+    <div class="v11-hero__read" aria-hidden="true"></div>
+
     <div class="v11-hero__sky">
       <a
         href={applicationHref("v11-sky")}
         data-analytics="application_exit"
-        class="button button--primary v11-hero__sky-cta"
+        class="button v11-hero__cta"
       >
         Request Financing
       </a>
     </div>
+
     <div class="v11-hero__content">
       <h1 class="display v11-hero__title v11-rv">
         Your Business Capital, Covered
@@ -65,7 +75,6 @@ const pathDoorImages = [
 
   <HomepageContent
     pathDoorImages={pathDoorImages}
-    pathDoorContrast="strong"
     processCardImage={{
       src: "/images/two-doors/two-doors-room.jpg",
       alt: "Renovated select-service hotel room",
@@ -80,7 +89,7 @@ const pathDoorImages = [
 <style>
   .v11-hero {
     /* Optical center of the road / vanishing point in the hero plate */
-    --road-center: 51%;
+    --road-center: 50%;
     position: relative;
     display: flex;
     min-height: calc(100dvh - 5.25rem);
@@ -94,8 +103,9 @@ const pathDoorImages = [
   :global(.v11-hero__image),
   :global(.v11-hero__image > img),
   :global(.v11-hero__image .lab-dither__base),
-  :global(.v11-hero__image .lab-dither__video),
-  .v11-hero__overlay {
+  .v11-hero__overlay,
+  .v11-hero__read,
+  .v11-hero__clouds {
     position: absolute;
     inset: 0;
     display: block;
@@ -110,26 +120,142 @@ const pathDoorImages = [
   }
 
   :global(.v11-hero__image > img),
-  :global(.v11-hero__image .lab-dither__base),
-  :global(.v11-hero__image .lab-dither__video) {
+  :global(.v11-hero__image .lab-dither__base) {
     max-width: none;
     max-height: none;
     object-fit: cover;
     object-position: center top;
   }
 
+  /* Soft drifting cloud veils — sky only, very subtle */
+  .v11-hero__clouds {
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 42%,
+      transparent 62%
+    );
+    mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 62%);
+  }
+
+  .v11-hero__cloud {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 42%,
+      transparent 70%
+    );
+    filter: blur(2px);
+    mix-blend-mode: soft-light;
+    will-change: transform;
+  }
+
+  .v11-hero__cloud--a {
+    width: 55%;
+    height: 28%;
+    top: 4%;
+    left: -8%;
+    opacity: 0.55;
+  }
+
+  .v11-hero__cloud--b {
+    width: 42%;
+    height: 22%;
+    top: 10%;
+    right: -6%;
+    opacity: 0.4;
+  }
+
+  .v11-hero__cloud--c {
+    width: 36%;
+    height: 18%;
+    top: 2%;
+    left: 38%;
+    opacity: 0.35;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .v11-hero__cloud--a {
+      animation: v11-cloud-a 48s ease-in-out infinite alternate;
+    }
+
+    .v11-hero__cloud--b {
+      animation: v11-cloud-b 62s ease-in-out infinite alternate;
+    }
+
+    .v11-hero__cloud--c {
+      animation: v11-cloud-c 54s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes v11-cloud-a {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(4.5%, 1.2%, 0);
+    }
+  }
+
+  @keyframes v11-cloud-b {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-3.8%, 0.8%, 0);
+    }
+  }
+
+  @keyframes v11-cloud-c {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(2.6%, -0.6%, 0);
+    }
+  }
+
   .v11-hero__overlay {
     z-index: 2;
+    pointer-events: none;
     background: linear-gradient(
       180deg,
-      rgba(6, 31, 48, 0.62) 0%,
-      rgba(6, 31, 48, 0.38) 18%,
-      rgba(6, 31, 48, 0.32) 36%,
-      rgba(6, 31, 48, 0.78) 68%,
-      rgba(6, 31, 48, 0.94) 100%
+      rgba(6, 31, 48, 0.22) 0%,
+      rgba(6, 31, 48, 0.08) 32%,
+      rgba(6, 31, 48, 0.18) 52%,
+      rgba(6, 31, 48, 0.55) 72%,
+      rgba(6, 31, 48, 0.88) 100%
     );
   }
 
+  /* Dedicated bottom readability layer under the copy */
+  .v11-hero__read {
+    z-index: 3;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        120% 55% at 50% 100%,
+        rgba(6, 31, 48, 0.92) 0%,
+        rgba(6, 31, 48, 0.72) 38%,
+        rgba(6, 31, 48, 0.28) 68%,
+        transparent 82%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 48%,
+        rgba(6, 31, 48, 0.45) 68%,
+        rgba(6, 31, 48, 0.9) 86%,
+        rgba(6, 31, 48, 0.96) 100%
+      );
+  }
+
+  /* CTA centered over the road / vanishing point */
   .v11-hero__sky {
     position: absolute;
     z-index: 4;
@@ -142,19 +268,24 @@ const pathDoorImages = [
     max-width: calc(100% - 2 * var(--gutter));
   }
 
-  :global(.v11-hero__sky-cta) {
+  :global(.v11-hero__cta) {
     min-width: 12.5rem;
-    background: #005ef0;
-    border-color: #005ef0;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: #061f30;
+    border: 2px solid #3d8bff;
     color: #fff;
-    box-shadow: 0 10px 28px rgba(6, 31, 48, 0.35);
+    box-shadow:
+      0 0 0 4px rgba(61, 139, 255, 0.35),
+      0 14px 36px rgba(6, 31, 48, 0.45);
   }
 
-  :global(.v11-hero__sky-cta:hover) {
-    background: #004bc7;
-    border-color: #004bc7;
+  :global(.v11-hero__cta:hover) {
+    background: #0a2d45;
+    border-color: #6aa8ff;
   }
 
+  /* Copy at the bottom */
   .v11-hero__content {
     position: absolute;
     z-index: 4;
@@ -168,18 +299,25 @@ const pathDoorImages = [
   }
 
   .v11-hero__title {
-    color: var(--white);
+    color: #fff;
     white-space: nowrap;
     text-wrap: nowrap;
     font-size: clamp(1.55rem, 3.6vw, 3.35rem);
     letter-spacing: -0.03em;
-    text-shadow: 0 2px 24px rgba(6, 31, 48, 0.55);
+    text-shadow:
+      0 1px 0 rgba(6, 31, 48, 0.45),
+      0 2px 18px rgba(6, 31, 48, 0.75),
+      0 8px 40px rgba(6, 31, 48, 0.55);
+    margin: 0;
   }
 
   .v11-hero__lede {
     max-width: none;
-    margin-inline: auto;
-    color: var(--inverse-85);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow:
+      0 1px 0 rgba(6, 31, 48, 0.4),
+      0 2px 14px rgba(6, 31, 48, 0.7);
   }
 
   .v11-hero__cue {
@@ -206,6 +344,7 @@ const pathDoorImages = [
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
+
 
   .v11-rv {
     opacity: 0;
@@ -248,19 +387,33 @@ const pathDoorImages = [
   }
 
   @media (max-width: 47.5rem) {
-    .v11-hero__overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(6, 31, 48, 0.66) 0%,
-        rgba(6, 31, 48, 0.4) 20%,
-        rgba(6, 31, 48, 0.34) 36%,
-        rgba(6, 31, 48, 0.84) 64%,
-        rgba(6, 31, 48, 0.95) 100%
-      );
+    .v11-hero__read {
+      background:
+        radial-gradient(
+          140% 60% at 50% 100%,
+          rgba(6, 31, 48, 0.94) 0%,
+          rgba(6, 31, 48, 0.78) 42%,
+          rgba(6, 31, 48, 0.32) 70%,
+          transparent 84%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          transparent 40%,
+          rgba(6, 31, 48, 0.55) 62%,
+          rgba(6, 31, 48, 0.94) 88%,
+          rgba(6, 31, 48, 0.98) 100%
+        );
+    }
+
+    .v11-hero__sky {
+      top: clamp(30%, 36vh, 42%);
     }
 
     .v11-hero__title {
       font-size: clamp(1.15rem, 5.2vw, 1.7rem);
+      white-space: normal;
+      text-wrap: balance;
     }
   }
 
@@ -272,3 +425,10 @@ const pathDoorImages = [
     }
   }
 </style>
+
+<script>
+  const hero = document.querySelector("[data-v11-hero]");
+  if (hero instanceof HTMLElement) {
+    requestAnimationFrame(() => hero.classList.add("is-live"));
+  }
+</script>

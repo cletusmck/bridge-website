@@ -1,0 +1,167 @@
+---
+/** W6 — Featured win + horizontal strip of the rest */
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import { hotelWinCards } from "@/data/hotelLabWins";
+
+const [featured, ...rest] = hotelWinCards;
+---
+
+<HotelLabV1Frame title="Hotel Financing — Featured + Strip" source="hotel-breadth-w6">
+  <section class="hf-breadth" aria-labelledby="breadth-title">
+    <div class="hf-breadth__head">
+      <p class="eyebrow">2025 results</p>
+      <h2 id="breadth-title" class="hf-breadth__title">
+        Over <em>$500M</em> closed in 2025
+      </h2>
+      <p class="hf-breadth__sub">
+        One flagship close, then the breadth of hotel financings behind it.
+      </p>
+    </div>
+
+    <div class="container w6-layout">
+      <article class="w6-feature">
+        <ResponsiveImage
+          class="w6-feature__img"
+          src={featured.image}
+          alt=""
+          width={1600}
+          height={1000}
+          sizes="(max-width: 900px) 100vw, 55vw"
+        />
+        <div class="w6-feature__copy">
+          <p class="eyebrow">{featured.category}</p>
+          <p class="w6-feature__amount">{featured.amount}</p>
+          <p class="w6-feature__brand">{featured.brand}</p>
+          <p class="w6-feature__meta">
+            {featured.detail}
+            <span aria-hidden="true"> · </span>
+            {featured.role}
+          </p>
+        </div>
+      </article>
+
+      <div class="w6-strip" tabindex="0" aria-label="More hotel wins">
+        {
+          rest.map((win) => (
+            <article class="w6-mini">
+              <ResponsiveImage
+                class="w6-mini__img"
+                src={win.image}
+                alt=""
+                width={800}
+                height={500}
+                sizes="180px"
+              />
+              <p class="w6-mini__amount">{win.amount}</p>
+              <p class="w6-mini__brand">{win.brand ?? win.category}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .w6-layout {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .w6-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    min-height: 22rem;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--inverse-14);
+    background: var(--navy-900);
+  }
+
+  :global(.w6-feature__img),
+  :global(.w6-feature__img img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+  }
+
+  .w6-feature__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+  }
+
+  .w6-feature__copy .eyebrow {
+    color: var(--text-inverse-muted);
+  }
+
+  .w6-feature__amount {
+    margin: 0.35rem 0;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .w6-feature__brand {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 620;
+  }
+
+  .w6-feature__meta {
+    margin: 0.5rem 0 0;
+    color: var(--inverse-82);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .w6-strip {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .w6-mini {
+    flex: 0 0 11rem;
+    scroll-snap-align: start;
+  }
+
+  :global(.w6-mini__img),
+  :global(.w6-mini__img img) {
+    display: block;
+    width: 100%;
+    height: 7rem;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .w6-mini__amount {
+    margin: 0.55rem 0 0.15rem;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 560;
+  }
+
+  .w6-mini__brand {
+    margin: 0;
+    color: var(--inverse-82);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 48rem) {
+    .w6-feature {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

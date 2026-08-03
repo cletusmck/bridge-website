@@ -1,0 +1,85 @@
+---
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelPartners } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Split Band" source="hotel-partners-p3">
+  <section class="hf-partners hf-partners--split" aria-label="Hospitality brand partners">
+    <div class="container hf-partners__split">
+      <div>
+        <p class="eyebrow">Official financing partner</p>
+        <h2 class="hf-partners__title">
+          Bridge partners with the leading hospitality brands.
+        </h2>
+        <p class="hf-partners__sub">
+          Hilton, Hyatt, Choice, Wyndham, Red Roof, and AAHOA — capital aligned
+          to brand standards and underwriting reality.
+        </p>
+      </div>
+      <ul class="hf-partners__stack">
+        {hotelPartners.map((p) => (
+          <li><img src={p.src} alt={p.name} height="32" /><span>{p.name}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .hf-partners--split {
+    background: var(--surface-raised);
+    border-block: var(--border-hairline);
+    padding: var(--section-space-compact) 0;
+  }
+  .hf-partners__split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hf-partners__title {
+    margin: 0.65rem 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    max-width: 16ch;
+  }
+  .hf-partners__sub {
+    margin: 0;
+    max-width: 40ch;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .hf-partners__stack {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .hf-partners__stack li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: var(--border-hairline);
+  }
+  .hf-partners__stack img {
+    height: 1.6rem;
+    width: 5.5rem;
+    object-fit: contain;
+    object-position: left;
+    filter: grayscale(1);
+    opacity: 0.85;
+  }
+  .hf-partners__stack span {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 48rem) {
+    .hf-partners__split { grid-template-columns: 1fr; }
+  }
+</style>

@@ -20,6 +20,8 @@ interface Props {
    * - over-hero: light chrome over full-bleed heroes; frosted glass after scroll
    */
   headerVariant?: "default" | "inverted" | "over-hero";
+  /** Override the sticky header CTA label (default: Get Started). */
+  headerCtaLabel?: string;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   noindex = false,
   schema,
   headerVariant = "default",
+  headerCtaLabel,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const socialImage = new URL(image, siteUrl).toString();
@@ -91,7 +94,7 @@ const schemas = [
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <SiteHeader variant={headerVariant} />
+    <SiteHeader variant={headerVariant} ctaLabel={headerCtaLabel} />
     {
       /*
       No transition:animate on main — it creates a containing block that breaks

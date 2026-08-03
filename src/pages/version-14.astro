@@ -1,0 +1,715 @@
+---
+/**
+ * Version 14 — Square-style scroll zoom:
+ * V13 film hero zooms out (soft, not card-like) into a brighter locked V6
+ * two-doors header; an extra scroll hold is required before the page continues.
+ */
+import HomepageContent from "@/components/HomepageContent.astro";
+import TwoDoorsHero from "@/components/TwoDoorsHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+const poster = "/images/lab-v13/clean/hotel-home2.jpg";
+
+const hotelCuts = [
+  {
+    src: "/images/lab-v13/clean/hotel-home2.jpg",
+    alt: "Home2 Suites extended-stay hotel exterior at dusk",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-exterior.jpg",
+    alt: "Select-service mid-tier hotel with porte-cochère",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-entrance.jpg",
+    alt: "Mid-tier roadside select-service hotel exterior",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-guests.jpg",
+    alt: "Hampton Inn select-service hotel entrance",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-room.jpg",
+    alt: "Comfort Suites mid-tier hotel exterior",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-construction.jpg",
+    alt: "Groundbreaking for a mid-tier hotel development",
+  },
+] as const;
+
+const brandCuts = [
+  {
+    src: "/images/lab-v13/clean/brand-aisle.jpg",
+    alt: "Consumer products in a big-box retail aisle",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-shelf.jpg",
+    alt: "Brand products on a Walmart shelf display",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-retail.jpg",
+    alt: "Consumer brands stocked on big-box store shelves",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-truck.jpg",
+    alt: "Delivery truck at a big-box retail loading dock",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-founder.jpg",
+    alt: "Receiving bay at a mass-retail warehouse club",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-packing.jpg",
+    alt: "Brand operator packing product for big-box retail",
+  },
+] as const;
+
+/** Same door plates as V6, rendered brighter in this lock screen. */
+const heroDoorImages = [
+  {
+    src: "/images/two-doors/fedbca3a-7428-4a02-8837-a2ae17bab9ed.png",
+    alt: "Completed hotel tower in warm evening light",
+  },
+  {
+    src: "/images/two-doors/0023710f-db6b-427c-8837-379c7fc76680.png",
+    alt: "Retail center and parking area in warm evening light",
+  },
+];
+
+const pathDoorImages = [
+  {
+    src: "/images/two-doors/95976158-986f-4d44-b7f6-c6be9b034dd7.png",
+    alt: "Hotel construction manager reviewing plans at an active site",
+  },
+  {
+    src: "/images/two-doors/two-doors-box.jpg",
+    alt: "Two unbranded product shipping boxes on a neutral background",
+  },
+];
+---
+
+<BaseLayout
+  title="Financing for hotel owners and consumer brands"
+  description="We have your capital covered so you can get back to building your business. Bridge provides expert-led financing execution."
+  image={poster}
+  headerVariant="over-hero"
+  headerCtaLabel="Request Financing"
+>
+  <section class="v14-stage" data-v14-stage aria-label="Hero transition">
+    <div class="v14-sticky">
+      <!-- Locked destination: brighter V6 two-doors -->
+      <div class="v14-v6 v14-v6--bright" data-v14-v6>
+        <TwoDoorsHero doorImages={heroDoorImages} />
+      </div>
+
+      <!-- Start: V13 — soft zoom-out (not a floating card) -->
+      <header class="v14-v13 v13-hero is-live" data-v14-v13 data-hero>
+        <div class="v13-film" aria-hidden="true">
+          <div
+            class="v13-film__panel v13-film__panel--hotel"
+            data-v14-panel="hotel"
+          >
+            {
+              hotelCuts.map((cut, i) => (
+                <img
+                  class:list={["v13-film__cut", i === 0 && "is-active"]}
+                  src={cut.src}
+                  alt=""
+                  width="960"
+                  height="1080"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchpriority={i === 0 ? "high" : undefined}
+                  decoding="async"
+                  data-cut
+                />
+              ))
+            }
+          </div>
+          <div class="v13-film__seam"></div>
+          <div
+            class="v13-film__panel v13-film__panel--brands"
+            data-v14-panel="brands"
+          >
+            {
+              brandCuts.map((cut, i) => (
+                <img
+                  class:list={["v13-film__cut", i === 0 && "is-active"]}
+                  src={cut.src}
+                  alt=""
+                  width="960"
+                  height="1080"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchpriority={i === 0 ? "high" : undefined}
+                  decoding="async"
+                  data-cut
+                />
+              ))
+            }
+          </div>
+        </div>
+        <div class="v13-hero__veil"></div>
+        <div class="v13-hero__read" aria-hidden="true"></div>
+        <div class="v13-hero__content">
+          <h1 class="v13-hero__title">
+            Financing for hotel owners<br />and consumer brands.
+          </h1>
+          <p class="v13-hero__lede">
+            We have your capital covered so you can get back to building your
+            business.
+          </p>
+          <div class="v13-hero__actions">
+            <a
+              href={applicationHref("v14-v13-hero")}
+              data-analytics="application_exit"
+              class="button v13-hero__cta"
+            >
+              Request Financing
+            </a>
+            <a href="/how-it-works" class="v13-hero__secondary">
+              See how it works
+            </a>
+          </div>
+        </div>
+      </header>
+    </div>
+  </section>
+
+  <HomepageContent
+    pathDoorImages={pathDoorImages}
+    processCardImage={{
+      src: "/images/two-doors/two-doors-room.jpg",
+      alt: "Renovated select-service hotel room",
+    }}
+    documentaryImage={{
+      src: "/images/two-doors/two-doors-ware.jpg",
+      alt: "Consumer product inventory stored in a warehouse",
+    }}
+  />
+</BaseLayout>
+
+<style>
+  /*
+   * Scroll budget:
+   *  ~0–45%  soft zoom V13 → brighter V6
+   *  ~45–100% locked hold on V6 (extra scroll before page continues)
+   */
+  .v14-stage {
+    position: relative;
+    height: 320vh;
+    background: #0b1c2e;
+  }
+
+  .v14-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0b1c2e;
+  }
+
+  .v14-v6,
+  .v14-v13 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform, opacity, filter;
+  }
+
+  .v14-v6 {
+    z-index: 1;
+    transform: scale(1.06);
+    opacity: 0;
+    transform-origin: center center;
+    overflow: hidden;
+  }
+
+  .v14-v13 {
+    z-index: 2;
+    transform: scale(1);
+    opacity: 1;
+    transform-origin: center center;
+    /* Explicitly not a card — full-bleed dissolve */
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .v14-stage.is-locked .v14-v13 {
+    pointer-events: none;
+  }
+
+  /* Fill the sticky viewport with the two-doors composition */
+  .v14-v6 :global(.two-doors) {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .v14-v6 :global(.two-doors__grid) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+
+  .v14-v6 :global(.door__content) {
+    min-height: 100%;
+  }
+
+  /* Brighter V6 lock screen — more light in the plates, softer scrims */
+  .v14-v6--bright :global(.two-doors) {
+    background: #10263a;
+  }
+
+  .v14-v6--bright :global(.door__image img) {
+    filter: brightness(1.28) contrast(1.04) saturate(1.1);
+  }
+
+  .v14-v6--bright :global(.door__overlay) {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 22, 38, 0.52) 0%,
+        rgba(8, 22, 38, 0.28) 32%,
+        rgba(8, 22, 38, 0.08) 58%,
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(8, 22, 38, 0.2) 0%,
+        rgba(8, 22, 38, 0.1) 38%,
+        rgba(8, 22, 38, 0.35) 68%,
+        rgba(8, 22, 38, 0.62) 100%
+      );
+  }
+
+  .v14-v6--bright :global(.two-doors__rail) {
+    background: #14344f;
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .v14-v6--bright :global(.two-doors__proof dd) {
+    color: rgba(232, 239, 246, 0.78);
+  }
+
+  .v14-v6--bright :global(.door__description),
+  .v14-v6--bright :global(.door__meta) {
+    color: rgba(243, 247, 251, 0.9);
+  }
+
+  /* —— V13 film hero —— */
+  .v13-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    color: #fff;
+  }
+
+  .v13-film {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .v13-film__panel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .v13-film__panel--hotel {
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.7) 46%,
+      rgba(0, 0, 0, 0.35) 54%,
+      transparent 68%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.7) 46%,
+      rgba(0, 0, 0, 0.35) 54%,
+      transparent 68%
+    );
+  }
+
+  .v13-film__panel--brands {
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 32%,
+      rgba(0, 0, 0, 0.35) 46%,
+      rgba(0, 0, 0, 0.7) 54%,
+      #000 66%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 32%,
+      rgba(0, 0, 0, 0.35) 46%,
+      rgba(0, 0, 0, 0.7) 54%,
+      #000 66%,
+      #000 100%
+    );
+  }
+
+  .v13-film__seam {
+    display: none;
+  }
+
+  .v13-film__cut {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    filter: saturate(0.52) brightness(0.83) contrast(0.96);
+    transition:
+      opacity 1.1s ease,
+      transform 8s ease-out;
+  }
+
+  .v13-film__panel--hotel .v13-film__cut {
+    object-position: 40% 45%;
+  }
+
+  .v13-film__panel--brands .v13-film__cut {
+    object-position: 60% 40%;
+  }
+
+  .v13-film__cut.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .v13-hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 12, 18, 0.53) 0%,
+        rgba(8, 12, 18, 0.41) 32%,
+        rgba(8, 12, 18, 0.47) 62%,
+        rgba(8, 12, 18, 0.66) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(8, 12, 18, 0.15) 0%,
+        transparent 28%,
+        transparent 72%,
+        rgba(8, 12, 18, 0.15) 100%
+      );
+  }
+
+  .v13-hero__read {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        70% 52% at 50% 48%,
+        rgba(8, 12, 18, 0.47) 0%,
+        rgba(8, 12, 18, 0.24) 48%,
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(8, 12, 18, 0.21) 72%,
+        rgba(8, 12, 18, 0.47) 100%
+      );
+  }
+
+  .v13-hero__content {
+    position: relative;
+    z-index: 3;
+    width: min(52rem, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding: clamp(5.5rem, 12vh, 7rem) 0 clamp(4rem, 10vh, 6rem);
+    text-align: center;
+  }
+
+  .v13-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 5.8vw, 4.1rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    color: #fff;
+    text-wrap: balance;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .v13-hero__lede {
+    margin: 1.3rem auto 0;
+    max-width: min(100%, 48rem);
+    width: max-content;
+    font-family: var(--font-sans);
+    font-size: clamp(0.85rem, 1.35vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.005em;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  .v13-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  :global(.v13-hero__cta) {
+    position: relative;
+    isolation: isolate;
+    min-width: 12rem;
+    padding-inline: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #fff;
+    background: #061f30;
+    border: 2px solid #020a16;
+    border-radius: 0.4rem;
+    text-shadow:
+      0 0 6px rgba(61, 139, 255, 0.55),
+      0 0 14px rgba(0, 94, 240, 0.4);
+    box-shadow:
+      0 0 0 1px #3d8bff,
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 0 4px rgba(61, 139, 255, 0.28),
+      0 0 22px 4px rgba(0, 94, 240, 0.42),
+      0 0 48px 12px rgba(0, 94, 240, 0.24),
+      0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  :global(.v13-hero__cta:hover) {
+    background: #0a2d45;
+    border-color: #01060d;
+    color: #fff;
+  }
+
+  .v13-hero__secondary {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 0.1rem;
+  }
+
+  .v13-hero__secondary:hover {
+    color: #fff;
+    border-bottom-color: rgba(255, 255, 255, 0.85);
+  }
+
+  @media (max-width: 47.5rem) {
+    .v13-hero__title {
+      font-size: clamp(1.75rem, 7.5vw, 2.45rem);
+    }
+
+    .v13-hero__title br {
+      display: none;
+    }
+
+    .v13-hero__lede {
+      white-space: normal;
+      width: auto;
+      max-width: 22rem;
+      font-size: 0.95rem;
+      text-wrap: balance;
+    }
+
+    .v13-hero__actions {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v14-stage {
+      height: auto;
+    }
+
+    .v14-sticky {
+      position: relative;
+      height: auto;
+      display: grid;
+    }
+
+    .v14-v6,
+    .v14-v13 {
+      position: relative;
+      inset: auto;
+      min-height: 100svh;
+      min-height: 100dvh;
+      transform: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    .v14-v13 {
+      order: -1;
+    }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector("[data-v14-stage]");
+  const v13 = document.querySelector("[data-v14-v13]");
+  const v6 = document.querySelector("[data-v14-v6]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /** Zoom completes here; remaining scroll is the locked V6 hold. */
+  const ZOOM_END = 0.42;
+
+  function clamp(n, a, b) {
+    return Math.min(b, Math.max(a, n));
+  }
+
+  function easeInOut(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  let counted = false;
+  function runCountup() {
+    if (counted || reduced.matches) return;
+    const rail = document.querySelector("[data-v14-v6] [data-home-stats]");
+    if (!rail) return;
+    counted = true;
+    const cells = Array.from(rail.querySelectorAll("[data-countup]"));
+    const targets = cells
+      .map((cell) => {
+        const raw = cell.getAttribute("data-countup") || "";
+        const match = raw.match(/[\d,]+/);
+        if (!match) return null;
+        const digits = match[0];
+        return {
+          cell,
+          value: parseInt(digits.replace(/,/g, ""), 10),
+          grouped: digits.includes(","),
+          prefix: raw.slice(0, match.index),
+          suffix: raw.slice(match.index + digits.length),
+        };
+      })
+      .filter(Boolean);
+    const start = performance.now();
+    const duration = 1350;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      targets.forEach((target) => {
+        const shown = target.grouped
+          ? Math.round(target.value * eased).toLocaleString("en-US")
+          : Math.round(target.value * eased);
+        target.cell.textContent = target.prefix + shown + target.suffix;
+      });
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function applyZoom(tRaw) {
+    if (!(v13 instanceof HTMLElement) || !(v6 instanceof HTMLElement)) return;
+    const t = easeInOut(clamp(tRaw, 0, 1));
+
+    // Soft dissolve — slight scale only, no card radius/shadow
+    const v13Scale = lerp(1, 1.06, t);
+    const v13Opacity = lerp(1, 0, t);
+    const v13Blur = lerp(0, 6, t);
+
+    const v6Scale = lerp(1.08, 1, t);
+    const v6Opacity = t < 0.08 ? lerp(0, 1, t / 0.08) : 1;
+
+    v13.style.transform = `scale(${v13Scale})`;
+    v13.style.opacity = String(v13Opacity);
+    v13.style.filter = v13Blur > 0.2 ? `blur(${v13Blur}px)` : "none";
+    v13.style.borderRadius = "0";
+    v13.style.boxShadow = "none";
+
+    v6.style.transform = `scale(${v6Scale})`;
+    v6.style.opacity = String(v6Opacity);
+  }
+
+  function update() {
+    if (!(stage instanceof HTMLElement)) return;
+    if (reduced.matches) {
+      applyZoom(1);
+      stage.classList.add("is-locked");
+      return;
+    }
+
+    const rect = stage.getBoundingClientRect();
+    const scrollable = Math.max(1, stage.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / scrollable, 0, 1);
+
+    // Map first portion to zoom; remainder is hold on V6
+    const zoomT = clamp(progress / ZOOM_END, 0, 1);
+    applyZoom(zoomT);
+
+    const locked = progress >= ZOOM_END;
+    stage.classList.toggle("is-locked", locked);
+    if (locked) runCountup();
+  }
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
+  };
+
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  document.addEventListener("astro:page-load", () => {
+    counted = false;
+    update();
+  });
+
+  if (!reduced.matches && v13 instanceof HTMLElement) {
+    const runPanel = (panel, offsetMs) => {
+      const cuts = Array.from(panel.querySelectorAll("[data-cut]"));
+      if (cuts.length < 2) return;
+      let i = 0;
+      window.setTimeout(() => {
+        window.setInterval(() => {
+          cuts[i]?.classList.remove("is-active");
+          i = (i + 1) % cuts.length;
+          cuts[i]?.classList.add("is-active");
+        }, 4200);
+      }, offsetMs);
+    };
+    const hotel = v13.querySelector('[data-v14-panel="hotel"]');
+    const brands = v13.querySelector('[data-v14-panel="brands"]');
+    if (hotel) runPanel(hotel, 0);
+    if (brands) runPanel(brands, 2100);
+  }
+</script>

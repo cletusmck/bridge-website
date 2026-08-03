@@ -1,0 +1,180 @@
+---
+/**
+ * Hotel Financing Lab · V3 — Product Chapters
+ * Three stacked full-bleed chapters for construction / PIP / acquisition.
+ */
+import Action from "@/components/Action.astro";
+import HotelLabClose from "@/components/hotel-lab/HotelLabClose.astro";
+import ResponsiveImage from "@/components/ResponsiveImage.astro";
+import { getPath } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+const path = getPath("hotel-financing");
+
+const chapters = [
+  {
+    product: path.products[0]!,
+    image: "/images/brand/hotel-construction-sunrise.png",
+    alt: "Hotel structure rising at sunrise",
+    kicker: "01 · Build",
+  },
+  {
+    product: path.products[1]!,
+    image: "/images/two-doors/two-doors-room.jpg",
+    alt: "Renovated select-service hotel room",
+    kicker: "02 · Improve",
+  },
+  {
+    product: path.products[2]!,
+    image: "/images/lab-photos/home2-hotel.png",
+    alt: "Select-service hotel exterior",
+    kicker: "03 · Acquire & refinance",
+  },
+];
+---
+
+<BaseLayout
+  title="Hotel Financing — Product Chapters"
+  description={path.description}
+  image={chapters[0].image}
+  headerVariant="over-hero"
+  noindex
+>
+  <header class="hf3-open">
+    <div class="container hf3-open__inner">
+      <p class="eyebrow">Bridge · Hotel Financing</p>
+      <h1 class="display">Capital for every chapter of the asset.</h1>
+      <p class="lede">{path.description}</p>
+      <div class="hf3-open__actions">
+        <Action
+          href={applicationHref("hotel-lab-v3-hero", "hotel-financing")}
+          variant="primary"
+          arrow
+          analytics="application_exit">Get Started</Action
+        >
+        <Action href="#chapters" variant="outline">Browse solutions</Action>
+      </div>
+    </div>
+  </header>
+
+  <div id="chapters" class="hf3-chapters">
+    {
+      chapters.map((chapter, index) => (
+        <section class="hf3-chapter">
+          <ResponsiveImage
+            class="hf3-chapter__image"
+            src={chapter.image}
+            alt={chapter.alt}
+            width={1600}
+            height={1000}
+            sizes="100vw"
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+          <div class="hf3-chapter__overlay" />
+          <div class="hf3-chapter__content">
+            <p class="eyebrow">{chapter.kicker}</p>
+            <h2 class="display">{chapter.product.title}</h2>
+            <p class="lede">{chapter.product.description}</p>
+            <Action
+              href={applicationHref(
+                `hotel-lab-v3-${index}`,
+                "hotel-financing",
+              )}
+              variant="light"
+              arrow
+              analytics="application_exit"
+            >
+              Request financing
+            </Action>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <HotelLabClose
+    source="hotel-lab-v3"
+    showLedger={true}
+    showEligibility={true}
+    showFaq={false}
+  />
+</BaseLayout>
+
+<style>
+  .hf3-open {
+    background: var(--surface-page);
+    padding: clamp(5rem, 12vh, 7.5rem) 0 clamp(3rem, 6vh, 4.5rem);
+  }
+
+  .hf3-open__inner {
+    max-width: 40rem;
+  }
+
+  .hf3-open .display {
+    margin: 0.5rem 0 0.85rem;
+  }
+
+  .hf3-open .lede {
+    max-width: 42ch;
+    color: var(--text-secondary);
+  }
+
+  .hf3-open__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .hf3-chapter {
+    position: relative;
+    display: flex;
+    min-height: min(88dvh, 46rem);
+    overflow: hidden;
+    align-items: flex-end;
+    color: var(--text-inverse);
+  }
+
+  :global(.hf3-chapter__image),
+  .hf3-chapter__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.hf3-chapter__image img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hf3-chapter__overlay {
+    background: linear-gradient(
+      180deg,
+      var(--navy-overlay-40) 0%,
+      var(--navy-overlay-52) 45%,
+      var(--navy-overlay-94) 100%
+    );
+  }
+
+  .hf3-chapter__content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 36rem);
+    padding: 0 var(--gutter) clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .hf3-chapter .display {
+    color: var(--text-inverse);
+    margin: 0.5rem 0 0.75rem;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .hf3-chapter .lede {
+    max-width: 38ch;
+    margin-bottom: 1.5rem;
+    color: var(--inverse-85);
+  }
+</style>

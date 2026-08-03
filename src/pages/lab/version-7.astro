@@ -1,0 +1,37 @@
+---
+import VersionTwo from "@/pages/lab/_version-2-base.astro";
+import {
+  defaultLabPathDoors,
+  getLabHero,
+  labRealPhotos,
+} from "@/data/labHeroes";
+
+const requestedHero = Astro.url.searchParams.get("hero") ?? undefined;
+const hero = getLabHero(requestedHero);
+---
+
+<VersionTwo
+  heroImageOverride={hero.src}
+  heroAltOverride={hero.alt}
+  imageOnly
+  ditherVariant={hero.ditherVariant}
+  motionStyle={hero.motionStyle ?? "dither"}
+  pathDoorImages={[
+    {
+      src: defaultLabPathDoors[0].src,
+      alt: defaultLabPathDoors[0].alt,
+    },
+    {
+      src: defaultLabPathDoors[1].src,
+      alt: defaultLabPathDoors[1].alt,
+    },
+  ]}
+  processCardImage={{
+    src: "/images/two-doors/two-doors-room.jpg",
+    alt: "Renovated select-service hotel room",
+  }}
+  documentaryImage={{
+    src: labRealPhotos.documentary.src,
+    alt: labRealPhotos.documentary.alt,
+  }}
+/>

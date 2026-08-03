@@ -1,0 +1,56 @@
+---
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelPartners } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Navy Proof" source="hotel-partners-p5">
+  <section class="hf-partners hf-partners--navy" aria-label="Hospitality brand partners">
+    <div class="container">
+      <p class="eyebrow">Official financing partner</p>
+      <h2 class="hf-partners__title">
+        Bridge is the financing partner for the brands that define select-service.
+      </h2>
+      <ul class="hf-partners__logos">
+        {hotelPartners.map((p) => (
+          <li><img src={p.src} alt={p.name} height="36" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .hf-partners--navy {
+    background: var(--surface-brand);
+    color: var(--text-inverse);
+    padding: var(--section-space-compact) 0;
+  }
+  .hf-partners--navy .eyebrow {
+    color: var(--text-inverse-muted);
+  }
+  .hf-partners__title {
+    margin: 0.65rem 0 2.25rem;
+    max-width: 24ch;
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .hf-partners__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem 2.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hf-partners__logos img {
+    height: 2rem;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.82;
+  }
+</style>

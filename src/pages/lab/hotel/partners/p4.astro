@@ -1,0 +1,71 @@
+---
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelPartners } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Ivory Grid" source="hotel-partners-p4">
+  <section class="hf-partners hf-partners--grid" aria-label="Hospitality brand partners">
+    <div class="container">
+      <div class="hf-partners__rule" aria-hidden="true"></div>
+      <p class="eyebrow">Official financing partner</p>
+      <h2 class="hf-partners__title">Leading hospitality brands. One capital partner.</h2>
+      <ul class="hf-partners__grid">
+        {hotelPartners.map((p) => (
+          <li>
+            <img src={p.src} alt={p.name} height="44" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .hf-partners--grid {
+    background: var(--surface-page);
+    padding: var(--section-space-compact) 0;
+  }
+  .hf-partners__rule {
+    width: 3rem;
+    height: 1px;
+    margin-bottom: 1.25rem;
+    background: var(--gold-500);
+  }
+  .hf-partners__title {
+    margin: 0.65rem 0 2.25rem;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .hf-partners__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--border-default);
+    border: var(--border-hairline);
+  }
+  .hf-partners__grid li {
+    display: grid;
+    place-items: center;
+    min-height: 6.5rem;
+    background: var(--surface-raised);
+    padding: 1.5rem;
+  }
+  .hf-partners__grid img {
+    height: 2.25rem;
+    width: auto;
+    max-width: 8rem;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.85;
+  }
+  @media (max-width: 40rem) {
+    .hf-partners__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

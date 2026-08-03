@@ -1,0 +1,571 @@
+---
+/**
+ * Version 13 — Square-inspired homepage.
+ * Full-bleed dual-panel placeholder film: hotels | consumer brands.
+ * Stills ken-burn as stand-in B-roll until real footage lands.
+ */
+import HomepageContent from "@/components/HomepageContent.astro";
+import { applicationHref } from "@/lib/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { labRealPhotos } from "@/data/labHeroes";
+
+const poster = "/images/lab-v13/clean/hotel-home2.jpg";
+
+/** Mid-tier / extended-stay select-service hotels (Home2, Hampton, Comfort…). */
+const hotelCuts = [
+  {
+    src: "/images/lab-v13/clean/hotel-home2.jpg",
+    alt: "Home2 Suites extended-stay hotel exterior at dusk",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-exterior.jpg",
+    alt: "Select-service mid-tier hotel with porte-cochère",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-entrance.jpg",
+    alt: "Mid-tier roadside select-service hotel exterior",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-guests.jpg",
+    alt: "Hampton Inn select-service hotel entrance",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-room.jpg",
+    alt: "Comfort Suites mid-tier hotel exterior",
+  },
+  {
+    src: "/images/lab-v13/clean/hotel-construction.jpg",
+    alt: "Groundbreaking for a mid-tier hotel development",
+  },
+] as const;
+
+/** Consumer brands in big-box / mass retail — not boutique. */
+const brandCuts = [
+  {
+    src: "/images/lab-v13/clean/brand-aisle.jpg",
+    alt: "Consumer products in a big-box retail aisle",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-shelf.jpg",
+    alt: "Brand products on a Walmart shelf display",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-retail.jpg",
+    alt: "Consumer brands stocked on big-box store shelves",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-truck.jpg",
+    alt: "Delivery truck at a big-box retail loading dock",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-founder.jpg",
+    alt: "Receiving bay at a mass-retail warehouse club",
+  },
+  {
+    src: "/images/lab-v13/clean/brand-packing.jpg",
+    alt: "Brand operator packing product for big-box retail",
+  },
+] as const;
+
+const pathDoorImages = [
+  {
+    src: labRealPhotos.hotelDoor.src,
+    alt: labRealPhotos.hotelDoor.alt,
+  },
+  {
+    src: labRealPhotos.retailDoor.src,
+    alt: labRealPhotos.retailDoor.alt,
+  },
+];
+---
+
+<BaseLayout
+  title="Financing for hotel owners and consumer brands"
+  description="We have your capital covered so you can get back to building your business. Bridge provides expert-led financing execution."
+  image={poster}
+  headerVariant="over-hero"
+  headerCtaLabel="Request Financing"
+>
+  <header class="v13-hero" data-hero data-v13-hero>
+    <div class="v13-film" aria-hidden="true">
+      <div class="v13-film__panel v13-film__panel--hotel" data-v13-panel="hotel">
+        {
+          hotelCuts.map((cut, i) => (
+            <img
+              class:list={["v13-film__cut", i === 0 && "is-active"]}
+              src={cut.src}
+              alt=""
+              width="960"
+              height="1080"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : undefined}
+              decoding="async"
+              data-cut
+            />
+          ))
+        }
+      </div>
+      <div class="v13-film__seam"></div>
+      <div class="v13-film__panel v13-film__panel--brands" data-v13-panel="brands">
+        {
+          brandCuts.map((cut, i) => (
+            <img
+              class:list={["v13-film__cut", i === 0 && "is-active"]}
+              src={cut.src}
+              alt=""
+              width="960"
+              height="1080"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : undefined}
+              decoding="async"
+              data-cut
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="v13-hero__veil"></div>
+    <div class="v13-hero__read" aria-hidden="true"></div>
+
+    <div class="v13-hero__content">
+      <h1 class="v13-hero__title v13-rv">
+        Financing for hotel owners<br />and consumer brands.
+      </h1>
+      <p class="v13-hero__lede v13-rv v13-d2">
+        We have your capital covered so you can get back to building your
+        business.
+      </p>
+      <div class="v13-hero__actions v13-rv v13-d3">
+        <a
+          href={applicationHref("v13-hero")}
+          data-analytics="application_exit"
+          class="button v13-hero__cta"
+        >
+          Request Financing
+        </a>
+        <a href="/how-it-works" class="v13-hero__secondary">
+          See how it works
+        </a>
+      </div>
+    </div>
+
+  </header>
+
+  <HomepageContent
+    pathDoorImages={pathDoorImages}
+    processCardImage={{
+      src: "/images/two-doors/two-doors-room.jpg",
+      alt: "Renovated select-service hotel room",
+    }}
+    documentaryImage={{
+      src: labRealPhotos.documentary.src,
+      alt: labRealPhotos.documentary.alt,
+    }}
+  />
+</BaseLayout>
+
+<style>
+  .v13-hero {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    color: #fff;
+  }
+
+  /* —— Placeholder film: split B-roll —— */
+  .v13-film {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .v13-film__panel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #111;
+  }
+
+  /* Soft center blend — panels overlap with feathered masks */
+  .v13-film__panel--hotel {
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.7) 46%,
+      rgba(0, 0, 0, 0.35) 54%,
+      transparent 68%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.7) 46%,
+      rgba(0, 0, 0, 0.35) 54%,
+      transparent 68%
+    );
+  }
+
+  .v13-film__panel--brands {
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 32%,
+      rgba(0, 0, 0, 0.35) 46%,
+      rgba(0, 0, 0, 0.7) 54%,
+      #000 66%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 32%,
+      rgba(0, 0, 0, 0.35) 46%,
+      rgba(0, 0, 0, 0.7) 54%,
+      #000 66%,
+      #000 100%
+    );
+  }
+
+  .v13-film__seam {
+    display: none;
+  }
+
+  .v13-film__cut {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    /* Keep context, but quiet color so copy leads */
+    filter: saturate(0.52) brightness(0.83) contrast(0.96);
+    transition:
+      opacity 1.1s ease,
+      transform 8s ease-out;
+  }
+
+  .v13-film__panel--hotel .v13-film__cut {
+    object-position: 40% 45%;
+  }
+
+  .v13-film__panel--brands .v13-film__cut {
+    object-position: 60% 40%;
+  }
+
+  .v13-film__cut.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Dull film: soft charcoal wash + center read pool for copy */
+  .v13-hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 12, 18, 0.53) 0%,
+        rgba(8, 12, 18, 0.41) 32%,
+        rgba(8, 12, 18, 0.47) 62%,
+        rgba(8, 12, 18, 0.66) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(8, 12, 18, 0.15) 0%,
+        transparent 28%,
+        transparent 72%,
+        rgba(8, 12, 18, 0.15) 100%
+      );
+  }
+
+  .v13-hero__read {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        70% 52% at 50% 48%,
+        rgba(8, 12, 18, 0.47) 0%,
+        rgba(8, 12, 18, 0.24) 48%,
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(8, 12, 18, 0.21) 72%,
+        rgba(8, 12, 18, 0.47) 100%
+      );
+  }
+
+  .v13-hero__content {
+    position: relative;
+    z-index: 3;
+    width: min(52rem, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding: clamp(5.5rem, 12vh, 7rem) 0 clamp(4rem, 10vh, 6rem);
+    text-align: center;
+  }
+
+  /* Locked: #6 mixed (serif H1 + sans lede), H1 sized like #2 Sans XL */
+  .v13-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 5.8vw, 4.1rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    color: #fff;
+    text-wrap: balance;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .v13-hero__lede {
+    margin: 1.3rem auto 0;
+    max-width: none;
+    width: max-content;
+    max-width: min(100%, 48rem);
+    font-family: var(--font-sans);
+    font-size: clamp(0.85rem, 1.35vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.005em;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  .v13-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  /* CTA: dark outer rim, Bridge blue face, white copy with light halo */
+  :global(.v13-hero__cta) {
+    position: relative;
+    isolation: isolate;
+    min-width: 12rem;
+    padding-inline: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #fff;
+    background: #061f30;
+    border: 2px solid #020a16;
+    border-radius: 0.4rem;
+    text-shadow:
+      0 0 6px rgba(61, 139, 255, 0.55),
+      0 0 14px rgba(0, 94, 240, 0.4);
+    box-shadow:
+      0 0 0 1px #3d8bff,
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 0 4px rgba(61, 139, 255, 0.28),
+      0 0 22px 4px rgba(0, 94, 240, 0.42),
+      0 0 48px 12px rgba(0, 94, 240, 0.24),
+      0 12px 28px rgba(0, 0, 0, 0.45);
+    transition:
+      box-shadow 0.25s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      text-shadow 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  :global(.v13-hero__cta:hover) {
+    background: #0a2d45;
+    border-color: #01060d;
+    color: #fff;
+    transform: translateY(-1px);
+    text-shadow:
+      0 0 8px rgba(106, 168, 255, 0.65),
+      0 0 18px rgba(0, 94, 240, 0.5);
+    box-shadow:
+      0 0 0 1px #6aa8ff,
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 0 5px rgba(61, 139, 255, 0.35),
+      0 0 28px 6px rgba(0, 94, 240, 0.5),
+      0 0 60px 16px rgba(0, 94, 240, 0.3),
+      0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  :global(.v13-hero__cta:focus-visible) {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #04112a,
+      0 0 0 5px rgba(0, 94, 240, 0.85),
+      0 0 28px 8px rgba(0, 94, 240, 0.5),
+      0 0 56px 16px rgba(0, 94, 240, 0.28);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.v13-hero.is-live .v13-hero__cta) {
+      animation: v13-cta-halo 3.2s ease-in-out infinite;
+    }
+
+    @keyframes v13-cta-halo {
+      0%,
+      100% {
+        text-shadow:
+          0 0 6px rgba(61, 139, 255, 0.5),
+          0 0 14px rgba(0, 94, 240, 0.35);
+        box-shadow:
+          0 0 0 1px #3d8bff,
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          0 0 0 4px rgba(61, 139, 255, 0.24),
+          0 0 18px 4px rgba(0, 94, 240, 0.36),
+          0 0 42px 10px rgba(0, 94, 240, 0.2),
+          0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        text-shadow:
+          0 0 8px rgba(106, 168, 255, 0.6),
+          0 0 18px rgba(0, 94, 240, 0.45);
+        box-shadow:
+          0 0 0 1px #6aa8ff,
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 0 0 5px rgba(61, 139, 255, 0.32),
+          0 0 26px 6px rgba(0, 94, 240, 0.45),
+          0 0 56px 14px rgba(0, 94, 240, 0.26),
+          0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :global(.v13-hero__cta:hover) {
+      animation: none;
+    }
+  }
+
+  .v13-hero__secondary {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 0.1rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .v13-hero__secondary:hover {
+    color: #fff;
+    border-bottom-color: rgba(255, 255, 255, 0.85);
+  }
+
+
+  .v13-rv {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.v13-hero.is-live) .v13-rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.v13-hero.is-live) .v13-d1 {
+    transition-delay: 0.12s;
+  }
+
+  :global(.v13-hero.is-live) .v13-d2 {
+    transition-delay: 0.24s;
+  }
+
+  :global(.v13-hero.is-live) .v13-d3 {
+    transition-delay: 0.36s;
+  }
+
+
+  @media (max-width: 47.5rem) {
+    /* Keep the split as one composition on mobile */
+    .v13-hero__content {
+      width: min(100% - 2 * var(--gutter), 24rem);
+      padding-block: clamp(5rem, 14vh, 6.5rem) clamp(3.5rem, 12vh, 5rem);
+    }
+
+
+    .v13-hero__title {
+      font-size: clamp(1.75rem, 7.5vw, 2.45rem);
+    }
+
+    .v13-hero__title br {
+      display: none;
+    }
+
+    .v13-hero__lede {
+      white-space: normal;
+      width: auto;
+      max-width: 22rem;
+      font-size: 0.95rem;
+      text-wrap: balance;
+    }
+
+    .v13-hero__actions {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v13-rv {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .v13-film__cut {
+      transition: opacity 0.4s ease;
+      transform: none;
+    }
+
+    .v13-film__cut.is-active {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector("[data-v13-hero]");
+  if (hero instanceof HTMLElement) {
+    requestAnimationFrame(() => hero.classList.add("is-live"));
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!reduced.matches) {
+      const runPanel = (panel, offsetMs) => {
+        const cuts = Array.from(panel.querySelectorAll("[data-cut]"));
+        if (cuts.length < 2) return;
+        let i = 0;
+        window.setTimeout(() => {
+          window.setInterval(() => {
+            cuts[i]?.classList.remove("is-active");
+            i = (i + 1) % cuts.length;
+            cuts[i]?.classList.add("is-active");
+          }, 4200);
+        }, offsetMs);
+      };
+
+      const hotel = hero.querySelector('[data-v13-panel="hotel"]');
+      const brands = hero.querySelector('[data-v13-panel="brands"]');
+      if (hotel) runPanel(hotel, 0);
+      if (brands) runPanel(brands, 2100);
+    }
+  }
+</script>

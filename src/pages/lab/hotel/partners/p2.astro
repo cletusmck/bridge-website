@@ -1,0 +1,53 @@
+---
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelPartners } from "@/data/hotelLabWins";
+---
+
+<HotelLabV1Frame title="Hotel Financing — Quiet Logo Row" source="hotel-partners-p2">
+  <section class="hf-partners hf-partners--row" aria-label="Hospitality brand partners">
+    <div class="container">
+      <p class="eyebrow">Official financing partner</p>
+      <h2 class="hf-partners__title">
+        Capital for the brands hotel owners already trust.
+      </h2>
+      <ul class="hf-partners__logos">
+        {hotelPartners.map((p) => (
+          <li><img src={p.src} alt={p.name} height="40" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .hf-partners--row {
+    background: var(--surface-page);
+    padding: var(--section-space-compact) 0;
+    text-align: center;
+  }
+  .hf-partners__title {
+    max-width: 22ch;
+    margin: 0.65rem auto 2.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .hf-partners__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.25rem 2.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hf-partners__logos img {
+    height: 2.15rem;
+    width: auto;
+    opacity: 0.8;
+    filter: grayscale(1);
+  }
+</style>

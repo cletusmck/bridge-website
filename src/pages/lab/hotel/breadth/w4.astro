@@ -1,0 +1,105 @@
+---
+/** W4 — Giant $500M stat + continuous ticker */
+import HotelLabV1Frame from "@/components/hotel-lab/HotelLabV1Frame.astro";
+import { hotelWinCards } from "@/data/hotelLabWins";
+
+const ticker = hotelWinCards
+  .map((w) => `${w.brand ?? w.category} · ${w.amount}`)
+  .join("   ·   ");
+const line = `${ticker}   ·   ${ticker}`;
+---
+
+<HotelLabV1Frame title="Hotel Financing — Stat + Ticker" source="hotel-breadth-w4">
+  <section class="hf-breadth w4" aria-labelledby="breadth-title">
+    <div class="container w4-stat">
+      <p class="eyebrow">2025 results</p>
+      <p class="w4-stat__figure" id="breadth-title">
+        <em>$500M+</em>
+      </p>
+      <h2 class="w4-stat__label">Closed in hotel financing</h2>
+      <p class="hf-breadth__sub">
+        Including over $100 million in direct lending across construction, PIP,
+        acquisition, and refinance.
+      </p>
+    </div>
+
+    <div class="w4-ticker" aria-hidden="true">
+      <div class="w4-ticker__track">
+        <span>{line}</span>
+        <span>{line}</span>
+      </div>
+    </div>
+  </section>
+</HotelLabV1Frame>
+
+<style>
+  .w4-stat {
+    text-align: center;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding-bottom: 2rem;
+  }
+
+  .w4-stat .eyebrow {
+    color: var(--text-inverse-muted);
+  }
+
+  .w4-stat__figure {
+    margin: 0.75rem 0 0.25rem;
+    line-height: 0.9;
+  }
+
+  .w4-stat__figure em {
+    font-style: normal;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 14vw, 8.5rem);
+    font-weight: 560;
+    letter-spacing: -0.04em;
+    color: var(--white);
+  }
+
+  .w4-stat__label {
+    margin: 0 0 0.85rem;
+    color: var(--gold-500);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 560;
+  }
+
+  .w4-stat .hf-breadth__sub {
+    margin-inline: auto;
+  }
+
+  .w4-ticker {
+    border-top: 1px solid var(--inverse-16);
+    border-bottom: 1px solid var(--inverse-16);
+    overflow: hidden;
+    padding-block: 1rem;
+  }
+
+  .w4-ticker__track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+  }
+
+  .w4-ticker__track span {
+    padding-inline: 1.5rem;
+    color: var(--inverse-82);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .w4-ticker__track {
+      animation: w4-tick 55s linear infinite;
+    }
+  }
+
+  @keyframes w4-tick {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

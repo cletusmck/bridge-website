@@ -1,0 +1,583 @@
+---
+/**
+ * Visual options: convey financing breadth without a SaaS marquee.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { proofPoints, results } from "@/data/site";
+
+const featured = results.slice(0, 5);
+
+const book = [
+  { type: "Hotel new construction", amount: "$24.2M", role: "Direct Lending" },
+  { type: "Hotel refinance", amount: "$18.5M", role: "Secured by Bridge" },
+  { type: "Hotel acquisition", amount: "$5.3M", role: "Secured by Bridge" },
+  { type: "PIP / renovation", amount: "$3.8M", role: "Direct Lending" },
+  { type: "Purchase order", amount: "$500K", role: "Direct Lending" },
+  { type: "Production financing", amount: "$1.2M", role: "Direct Lending" },
+  { type: "Inventory financing", amount: "$750K", role: "Direct Lending" },
+  { type: "Working capital", amount: "$400K", role: "Direct Lending" },
+  { type: "Hotel refinance", amount: "$12.0M", role: "Secured by Bridge" },
+  { type: "Hotel acquisition", amount: "$7.4M", role: "Secured by Bridge" },
+  { type: "PO / retail launch", amount: "$850K", role: "Direct Lending" },
+  { type: "Hotel construction", amount: "$31.0M", role: "Direct Lending" },
+];
+
+const instruments = [
+  "Construction",
+  "PIP",
+  "Acquisition",
+  "Refinance",
+  "Purchase order",
+  "Inventory",
+  "Working capital",
+];
+
+const options = [
+  {
+    id: "a",
+    title: "A · Scale first",
+    note: "Big proof numbers carry breadth. Ledger stays curated.",
+  },
+  {
+    id: "b",
+    title: "B · Closing book",
+    note: "Dense static tombstones. Volume without motion.",
+  },
+  {
+    id: "c",
+    title: "C · Instrument breadth",
+    note: "Taxonomy line shows range; samples prove quality.",
+  },
+  {
+    id: "d",
+    title: "D · Archive link",
+    note: "Featured closings + calm path into the full book.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Financed breadth options"
+  description="Visual options for showing financing breadth without a SaaS scroll."
+  headerVariant="inverted"
+>
+  <main class="fb">
+    <header class="fb-intro">
+      <p class="fb-kicker">Lab · Financed section</p>
+      <h1>Breadth without the SaaS scroll</h1>
+      <p>
+        Four institutional treatments. Same Bridge data language — no marquees,
+        no infinite logo loops.
+      </p>
+      <p class="fb-back"><a href="/version-12">← Back to V12</a></p>
+    </header>
+
+    <nav class="fb-jump" aria-label="Options">
+      {
+        options.map((opt) => (
+          <a href={`#opt-${opt.id}`}>{opt.title}</a>
+        ))
+      }
+    </nav>
+
+    {/* ─── A · Scale first ─── */}
+    <section class="fb-opt" id="opt-a">
+      <div class="fb-opt__meta">
+        <h2>{options[0].title}</h2>
+        <p>{options[0].note}</p>
+      </div>
+      <div class="fb-frame">
+        <div class="mock mock--a">
+          <p class="mock-kicker">Successes</p>
+          <div class="mock-a__head">
+            <h3 class="mock-title">Financed.</h3>
+            <dl class="mock-scale">
+              {
+                proofPoints.slice(0, 3).map((p) => (
+                  <div>
+                    <dt>{p.value}</dt>
+                    <dd>{p.label}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <p class="mock-sub">Selected closings from a much larger book.</p>
+          <div class="mock-ledger">
+            {
+              featured.map((r) => (
+                <article>
+                  <img src={r.image} alt="" width="56" height="40" />
+                  <h4>{r.category}</h4>
+                  <strong>{r.result}</strong>
+                  <span>{r.role}</span>
+                  <em>{r.status}</em>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─── B · Closing book ─── */}
+    <section class="fb-opt" id="opt-b">
+      <div class="fb-opt__meta">
+        <h2>{options[1].title}</h2>
+        <p>{options[1].note}</p>
+      </div>
+      <div class="fb-frame">
+        <div class="mock mock--b">
+          <p class="mock-kicker">Successes</p>
+          <h3 class="mock-title">Financed.</h3>
+          <p class="mock-sub">
+            A sample from 1,000+ transactions · $2.5B+ capital provided and
+            secured.
+          </p>
+          <ul class="mock-tombs">
+            {
+              book.map((row) => (
+                <li>
+                  <strong>{row.amount}</strong>
+                  <span>{row.type}</span>
+                  <em>{row.role}</em>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* ─── C · Instrument breadth ─── */}
+    <section class="fb-opt" id="opt-c">
+      <div class="fb-opt__meta">
+        <h2>{options[2].title}</h2>
+        <p>{options[2].note}</p>
+      </div>
+      <div class="fb-frame">
+        <div class="mock mock--c">
+          <p class="mock-kicker">Successes</p>
+          <h3 class="mock-title">Financed.</h3>
+          <p class="mock-sub">
+            Real businesses. Real results. Capital provided and secured by
+            Bridge.
+          </p>
+          <ul class="mock-instruments" aria-label="Financing instruments">
+            {
+              instruments.map((item) => (
+                <li>{item}</li>
+              ))
+            }
+          </ul>
+          <div class="mock-ledger mock-ledger--tight">
+            {
+              featured.slice(0, 4).map((r) => (
+                <article>
+                  <img src={r.image} alt="" width="56" height="40" />
+                  <h4>{r.category}</h4>
+                  <strong>{r.result}</strong>
+                  <span>{r.role}</span>
+                  <em>{r.status}</em>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* ─── D · Archive ─── */}
+    <section class="fb-opt" id="opt-d">
+      <div class="fb-opt__meta">
+        <h2>{options[3].title}</h2>
+        <p>{options[3].note}</p>
+      </div>
+      <div class="fb-frame">
+        <div class="mock mock--d">
+          <div class="mock-d__top">
+            <div>
+              <p class="mock-kicker">Successes</p>
+              <h3 class="mock-title">Financed.</h3>
+              <p class="mock-sub">
+                Featured closings. The full book lives in Success Stories.
+              </p>
+            </div>
+            <aside class="mock-d__stat" aria-label="Scale">
+              <strong>$2.5B+</strong>
+              <span>Capital provided and secured across 1,000+ transactions</span>
+            </aside>
+          </div>
+          <div class="mock-ledger">
+            {
+              featured.slice(0, 4).map((r) => (
+                <article>
+                  <img src={r.image} alt="" width="56" height="40" />
+                  <h4>{r.category}</h4>
+                  <strong>{r.result}</strong>
+                  <span>{r.role}</span>
+                  <em>{r.status}</em>
+                </article>
+              ))
+            }
+          </div>
+          <a class="mock-archive" href="/success-stories">View the full book →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .fb {
+    background: #ebe6de;
+    color: #061f30;
+    padding-bottom: 4rem;
+  }
+
+  .fb-intro {
+    width: min(52rem, calc(100% - 2 * var(--gutter)));
+    margin: 0 auto;
+    padding: 3rem 0 1.5rem;
+  }
+
+  .fb-kicker,
+  .mock-kicker {
+    margin: 0 0 0.65rem;
+    color: rgba(6, 31, 48, 0.55);
+    font-size: 0.6875rem;
+    font-weight: 680;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .fb-intro h1 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .fb-intro p {
+    margin: 0;
+    max-width: 40rem;
+    color: rgba(6, 31, 48, 0.72);
+    line-height: 1.5;
+  }
+
+  .fb-back {
+    margin-top: 1rem !important;
+  }
+
+  .fb-back a {
+    color: #143b85;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .fb-jump {
+    position: sticky;
+    top: 5.25rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: min(72rem, calc(100% - 2 * var(--gutter)));
+    margin: 0 auto 1.5rem;
+    padding: 0.65rem 0;
+    background: rgb(235 230 222 / 92%);
+    backdrop-filter: blur(6px);
+  }
+
+  .fb-jump a {
+    border: 1px solid rgba(6, 31, 48, 0.14);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    background: #f7f4ee;
+    color: #061f30;
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .fb-opt {
+    width: min(72rem, calc(100% - 2 * var(--gutter)));
+    margin: 0 auto 2.75rem;
+  }
+
+  .fb-opt__meta {
+    margin-bottom: 0.85rem;
+  }
+
+  .fb-opt__meta h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .fb-opt__meta p {
+    margin: 0;
+    color: rgba(6, 31, 48, 0.62);
+    font-size: 0.92rem;
+  }
+
+  .fb-frame {
+    border: 1px solid rgba(6, 31, 48, 0.1);
+    border-radius: 4px;
+    background: #f9f7f4;
+    box-shadow: 0 18px 40px rgba(6, 31, 48, 0.08);
+    overflow: hidden;
+  }
+
+  .mock {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .mock-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .mock-sub {
+    margin: 0.75rem 0 0;
+    max-width: 36rem;
+    color: rgba(6, 31, 48, 0.68);
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
+  /* A */
+  .mock-a__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .mock-scale {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 1.25rem 1.75rem;
+    margin: 0;
+  }
+
+  .mock-scale dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .mock-scale dd {
+    margin: 0.2rem 0 0;
+    max-width: 10rem;
+    color: rgba(6, 31, 48, 0.55);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* Shared ledger */
+  .mock-ledger {
+    margin-top: 1.75rem;
+    border-top: 1px solid rgba(6, 31, 48, 0.12);
+  }
+
+  .mock-ledger article {
+    display: grid;
+    grid-template-columns: 3.5rem 1.4fr 0.9fr 1.1fr 0.7fr;
+    gap: 1rem;
+    align-items: center;
+    min-height: 3.75rem;
+    border-bottom: 1px solid rgba(6, 31, 48, 0.1);
+    padding: 0.75rem 0;
+  }
+
+  .mock-ledger img {
+    width: 3.5rem;
+    height: 2.5rem;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  .mock-ledger h4,
+  .mock-ledger strong,
+  .mock-ledger span,
+  .mock-ledger em {
+    margin: 0;
+    font-style: normal;
+  }
+
+  .mock-ledger h4 {
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .mock-ledger strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mock-ledger span,
+  .mock-ledger em {
+    color: rgba(6, 31, 48, 0.62);
+    font-size: 0.78rem;
+  }
+
+  .mock-ledger--tight article {
+    min-height: 3.35rem;
+  }
+
+  /* B tombs */
+  .mock-tombs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(6, 31, 48, 0.14);
+    border-left: 1px solid rgba(6, 31, 48, 0.14);
+  }
+
+  .mock-tombs li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 6.5rem;
+    border-right: 1px solid rgba(6, 31, 48, 0.14);
+    border-bottom: 1px solid rgba(6, 31, 48, 0.14);
+    padding: 1rem 1.05rem;
+  }
+
+  .mock-tombs strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .mock-tombs span {
+    color: #061f30;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .mock-tombs em {
+    margin-top: auto;
+    color: rgba(6, 31, 48, 0.5);
+    font-size: 0.68rem;
+    font-style: normal;
+    font-weight: 620;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* C instruments */
+  .mock-instruments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0;
+    margin: 1.35rem 0 0;
+    padding: 0.85rem 0;
+    list-style: none;
+    border-block: 1px solid rgba(6, 31, 48, 0.12);
+  }
+
+  .mock-instruments li {
+    color: rgba(6, 31, 48, 0.72);
+    font-size: 0.78rem;
+    font-weight: 620;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mock-instruments li:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.7rem;
+    color: rgba(6, 31, 48, 0.28);
+  }
+
+  /* D */
+  .mock-d__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .mock-d__stat {
+    border-left: 1px solid rgba(6, 31, 48, 0.14);
+    padding-left: 1.35rem;
+  }
+
+  .mock-d__stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .mock-d__stat span {
+    display: block;
+    margin-top: 0.55rem;
+    color: rgba(6, 31, 48, 0.58);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .mock-archive {
+    display: inline-flex;
+    margin-top: 1.5rem;
+    color: #143b85;
+    font-size: 0.95rem;
+    font-weight: 680;
+    text-decoration: none;
+  }
+
+  @media (max-width: 56rem) {
+    .mock-a__head,
+    .mock-d__top {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .mock-scale {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    .mock-tombs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-d__stat {
+      border-left: 0;
+      border-top: 1px solid rgba(6, 31, 48, 0.14);
+      padding: 1rem 0 0;
+    }
+
+    .mock-ledger article {
+      grid-template-columns: 3rem 1fr;
+      gap: 0.65rem 0.85rem;
+    }
+
+    .mock-ledger strong,
+    .mock-ledger span,
+    .mock-ledger em {
+      grid-column: 2;
+    }
+  }
+</style>

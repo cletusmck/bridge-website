@@ -1,0 +1,96 @@
+---
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bridge design lab · V4 & V7</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        background: #061f30;
+        color: #f4f2ef;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      main { max-width: 36rem; }
+      h1 { font-size: 2rem; margin: 0 0 0.75rem; letter-spacing: -0.03em; }
+      p { color: rgba(244, 242, 239, 0.72); line-height: 1.5; margin: 0 0 1.75rem; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+      a {
+        display: block;
+        padding: 1rem 1.15rem;
+        border: 1px solid rgba(244, 242, 239, 0.18);
+        border-radius: 12px;
+        color: inherit;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.04);
+      }
+      a:hover { border-color: #005ef0; background: rgba(0, 94, 240, 0.16); }
+      strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+      span { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; color: rgba(244, 242, 239, 0.6); }
+      .note { margin-top: 1.5rem; font-size: 0.85rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Design lab</h1>
+      <p>
+        Editable copies of versions 4 and 7, plus new select-service hotel /
+        mass-retail hero imagery. Changes here do not touch
+        <code>dmanuge/bridge-website</code>.
+      </p>
+      <ul>
+        <li>
+          <a href="/lab/hotel">
+            <strong>Hotel Financing · 4 options</strong>
+            <span>Carousel like Home-Page-Design-Experiments · V9 classic look</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/hotel/breadth">
+            <strong>Hotel wins breadth · 6 options</strong>
+            <span>$500M closed treatments + category $ ranges from live hotel page</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/hotel/partners">
+            <strong>Hotel brand partners · 6 options</strong>
+            <span>Official financing partner callouts (Hilton, Hyatt, Choice…)</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/financed-breadth">
+            <strong>Financed breadth · 4 options</strong>
+            <span>Show volume without a SaaS marquee — scale, tombstones, taxonomy, archive</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/heroes">
+            <strong>Hero image variations</strong>
+            <span>Compare splits A–E and door crops, then preview on V4/V7</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/version-4">
+            <strong>Version 4 lab</strong>
+            <span>Edit src/pages/lab/version-4.astro</span>
+          </a>
+        </li>
+        <li>
+          <a href="/lab/version-7">
+            <strong>Version 7 lab</strong>
+            <span>Edit src/pages/lab/version-7.astro</span>
+          </a>
+        </li>
+      </ul>
+      <p class="note">
+        Swap the default hero in <code>src/data/labHeroes.ts</code>
+        (<code>defaultLabHeroId</code>).
+      </p>
+    </main>
+  </body>
+</html>

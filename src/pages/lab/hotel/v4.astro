@@ -1,0 +1,169 @@
+---
+/**
+ * Hotel Financing Lab · V4 — Proof Ledger
+ * Quiet classic open; hotel ledger leads; solutions follow.
+ */
+import Action from "@/components/Action.astro";
+import HotelLabClose from "@/components/hotel-lab/HotelLabClose.astro";
+import ResultsLedger from "@/components/ResultsLedger.astro";
+import { getPath, results } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+const path = getPath("hotel-financing");
+const hotelResults = results.filter((r) =>
+  r.category.toLowerCase().includes("hotel"),
+);
+---
+
+<BaseLayout
+  title="Hotel Financing — Proof Ledger"
+  description={path.description}
+  image="/images/lab-photos/home2-hotel.png"
+  headerVariant="inverted"
+  noindex
+>
+  <header class="hf4-hero">
+    <div class="container hf4-hero__inner">
+      <p class="eyebrow">Bridge · For owners and developers</p>
+      <h1 class="display">Hotel Financing</h1>
+      <p class="lede">{path.description}</p>
+      <div class="hf4-hero__actions">
+        <Action
+          href={applicationHref("hotel-lab-v4-hero", "hotel-financing")}
+          variant="primary"
+          arrow
+          analytics="application_exit">Get Started</Action
+        >
+        <Action href="#proof" variant="outline">See recent financing</Action>
+      </div>
+      <div class="hf4-rule" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <section id="proof" class="section hf4-proof">
+    <div class="container">
+      <p class="eyebrow">Proof</p>
+      <h2 class="section-title">Financed.</h2>
+      <p class="hf4-sub">
+        Recent hotel transactions — capital provided and secured by Bridge.
+      </p>
+      <ResultsLedger results={hotelResults} />
+    </div>
+  </section>
+
+  <section id="solutions" class="section hf4-solutions">
+    <div class="container">
+      <p class="eyebrow">Financing solutions</p>
+      <h2 class="section-title">Capital aligned to the work.</h2>
+      <div class="hf4-solutions__grid">
+        {
+          path.products.map((product, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{product.title}</h3>
+              <p>{product.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <HotelLabClose
+    source="hotel-lab-v4"
+    showLedger={false}
+    showEligibility={true}
+    showFaq={true}
+  />
+</BaseLayout>
+
+<style>
+  .hf4-hero {
+    background: var(--surface-page);
+    padding: clamp(4.5rem, 12vh, 7rem) 0 clamp(2.5rem, 5vh, 3.5rem);
+  }
+
+  .hf4-hero__inner {
+    max-width: 42rem;
+  }
+
+  .hf4-hero .display {
+    margin: 0.5rem 0 0.85rem;
+  }
+
+  .hf4-hero .lede {
+    max-width: 44ch;
+    color: var(--text-secondary);
+  }
+
+  .hf4-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .hf4-rule {
+    width: 3.5rem;
+    height: 1px;
+    margin-top: 2.75rem;
+    background: var(--gold-500);
+  }
+
+  .hf4-proof {
+    background: var(--surface-raised);
+    border-top: var(--border-hairline);
+  }
+
+  .hf4-sub {
+    max-width: 48ch;
+    margin: 0.75rem 0 2rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .hf4-solutions {
+    background: var(--surface-page);
+  }
+
+  .hf4-solutions .section-title {
+    margin-top: 0.75rem;
+  }
+
+  .hf4-solutions__grid {
+    display: grid;
+    margin-top: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 2rem;
+  }
+
+  .hf4-solutions article > span {
+    color: var(--blue-700);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .hf4-solutions h3 {
+    margin: 1.25rem 0 0.65rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .hf4-solutions p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 48rem) {
+    .hf4-solutions__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
