@@ -41,3 +41,11 @@ Use tokens from `src/styles/tokens.css` for local layout styles. Do not add raw
 colors, font declarations, duplicated button/heading styles, or page-specific
 header and footer treatments. Add the route to the supporting-route and visual
 browser tests.
+
+## Blog Article template
+
+Long-form guides use the **Blog Article** template at `src/pages/blog-article.astro`
+(route: `/blog-article`). It follows the v2f1 lab direction: inverted site
+header, sticky table of contents, light takeaways/formula plates, and a single
+solid-navy documentary pull. Reuse that page as the starting point for new
+article content rather than inventing a parallel layout.

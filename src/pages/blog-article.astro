@@ -1,0 +1,682 @@
+---
+/**
+ * Blog Article — production page template (lab direction v2f1).
+ * Guide + TOC layout, light callouts, single solid-navy documentary pull.
+ */
+import Action from "@/components/Action.astro";
+import FinalCta from "@/components/FinalCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { applicationHref } from "@/lib/site";
+
+const title = "Blog Article";
+const description =
+  "Bridge blog article template: practical guides with a table of contents, key takeaways, and a single documentary pull.";
+
+const article = {
+  kicker: "Hotel financing · Guide",
+  headline:
+    "What Is a DSCR Loan? The Hotel Owner's Guide to Debt Service Coverage in 2026",
+  dek: "How hotel DSCR differs from residential coverage, what lenders require by loan type, and how to present your strongest ratio before approaching capital.",
+  date: "2026-03-12",
+  dateLabel: "March 12, 2026",
+  read: "14 min read",
+};
+
+const toc = [
+  { id: "formula", label: "The universal formula" },
+  { id: "hotel-vs-residential", label: "Hotel vs. residential" },
+  { id: "by-loan-type", label: "Requirements by loan type" },
+  { id: "debt-yield", label: "Debt yield" },
+  { id: "global", label: "Global DSCR" },
+  { id: "stress", label: "Stress testing" },
+  { id: "pricing", label: "Pricing and LTV" },
+  { id: "calculate", label: "How to calculate" },
+  { id: "faq", label: "FAQ" },
+];
+
+const takeaways = [
+  "Hotel DSCR typically underwrites at 1.35x–1.50x, above residential floors.",
+  "Lenders deduct management fees (3–4%) and FF&E reserves (4–5%) from NOI.",
+  "Always run debt yield (target 10–12%) alongside DSCR before sizing the ask.",
+  "Stress-test at note rate +100–150 bps and a 15% NOI decline before you apply.",
+];
+
+const calcHref = "https://www.bridgemarketplace.com/dscr-calculator";
+const ctaHref = applicationHref("blog-article");
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  headerVariant="inverted"
+  headerCtaLabel="Get Started"
+>
+  <div class="blog-article">
+    <div class="blog-article__shell">
+      <aside class="blog-article__rail">
+        <nav class="blog-article__toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+        <div class="blog-article__tool">
+          <h2>Tools</h2>
+          <p>Stress your coverage before you apply.</p>
+          <Action href={calcHref} variant="primary">DSCR Calculator</Action>
+        </div>
+      </aside>
+
+      <div class="blog-article__copy">
+        <header class="blog-article__hero">
+          <p class="eyebrow">{article.kicker}</p>
+          <h1 class="blog-article__title">{article.headline}</h1>
+          <p class="lede">{article.dek}</p>
+          <div class="blog-article__meta">
+            <time datetime={article.date}>{article.dateLabel}</time>
+            <span class="blog-article__dot">{article.read}</span>
+            <span class="blog-article__chip">Guide</span>
+          </div>
+        </header>
+
+        <div class="blog-article__takeaways">
+          <h2>Key takeaways</h2>
+          <ol>
+            {takeaways.map((item) => <li set:html={item} />)}
+          </ol>
+        </div>
+
+        <article class="blog-article__prose">
+          <p>
+            A DSCR loan is any commercial mortgage where the lender's primary
+            underwriting decision hinges on one ratio:
+            <strong
+              >Debt Service Coverage Ratio (DSCR) = Net Operating Income (NOI) ÷
+              Annual Debt Service</strong
+            >. If a property's cash flow covers its loan payments with enough
+            margin, the borrower qualifies. If it doesn't, the loan gets sized
+            down or declined, regardless of the borrower's personal income.
+          </p>
+          <p>
+            That definition applies to every property type. But if you're
+            financing a hotel, the DSCR calculation works differently than it
+            does for a residential rental or even a standard multifamily
+            building. Hotels carry volatile, operationally intensive cash flows,
+            and lenders adjust every input — NOI deductions, coverage
+            thresholds, and stress-test assumptions — accordingly.
+          </p>
+
+          <h2 id="formula">The universal DSCR formula</h2>
+          <p class="blog-article__formula">
+            DSCR = Net Operating Income (NOI) ÷ Total Annual Debt Service
+          </p>
+          <ul>
+            <li>
+              <strong>NOI</strong> = gross income minus vacancy and operating
+              expenses (before debt service, income taxes, and capital
+              expenditures)
+            </li>
+            <li>
+              <strong>Debt service</strong> = annual principal + interest
+              payments on the loan
+            </li>
+          </ul>
+          <p>
+            A DSCR of 1.00x means the property's cash flow exactly covers its
+            debt payments. A DSCR of 1.25x means there's $1.25 of cash flow for
+            every $1.00 of debt. Most commercial real estate lenders require a
+            minimum of 1.25x as a starting point, though the actual threshold
+            depends on property type, borrower strength, and loan structure.
+          </p>
+
+          <h2 id="hotel-vs-residential">Why hotel DSCR is different</h2>
+          <p>
+            Residential DSCR loans underwrite on stable, lease-backed rental
+            income. Hotel DSCR operates in a different world. Three structural
+            differences change the entire calculation.
+          </p>
+          <h3>1. Revenue volatility requires higher coverage</h3>
+          <p>
+            Hotels have no leases. Revenue fluctuates daily based on occupancy,
+            ADR, seasonal demand, local events, and competitive supply. Lenders
+            typically require hotels to carry
+            <strong>1.35x to 1.50x</strong>, compared with the 1.25x minimum
+            common for stabilized residential and multifamily.
+          </p>
+          <h3>2. Hotel NOI includes deductions residential ignores</h3>
+          <ul>
+            <li>
+              <strong>Management fee (typically 3–4% of gross revenue)</strong>
+              — even if the owner self-manages, lenders underwrite as though a
+              third-party manager is in place.
+            </li>
+            <li>
+              <strong>FF&amp;E reserve (typically 4–5% of total revenue)</strong>
+              — furniture, fixtures, and equipment reserves for ongoing capital
+              replacement and brand-required renovations.
+            </li>
+          </ul>
+          <h3>3. Trailing-12 data, not projected rents</h3>
+          <p>
+            Hotel lenders require
+            <strong>trailing 12 months (T-12)</strong> of actual operating
+            performance, and often cap occupancy at 75–80% even if the hotel
+            runs higher — so DSCR reflects sustainable performance, not peak
+            conditions.
+          </p>
+
+          <h2 id="by-loan-type">Hotel DSCR requirements by loan type</h2>
+          <p>
+            Not all hotel lenders apply the same coverage threshold.
+            Understanding the differences helps you target the right capital.
+          </p>
+          <div class="blog-article__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Loan type</th>
+                  <th>Typical minimum</th>
+                  <th>Key characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CMBS conduit</td>
+                  <td>1.40–1.50x</td>
+                  <td>Non-recourse, 10-year fixed, fully assumable</td>
+                </tr>
+                <tr>
+                  <td>Conventional bank</td>
+                  <td>1.25–1.35x</td>
+                  <td>Recourse with guarantees; faster closing</td>
+                </tr>
+                <tr>
+                  <td>SBA 504/7(a)</td>
+                  <td>1.15–1.25x</td>
+                  <td>Owner-occupied; lowest DSCR floor</td>
+                </tr>
+                <tr>
+                  <td>Life company</td>
+                  <td>1.40–1.50x</td>
+                  <td>Lowest rates; conservative leverage</td>
+                </tr>
+                <tr>
+                  <td>Bridge / debt fund</td>
+                  <td>1.00–1.20x</td>
+                  <td>Transitional assets; higher rates</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="debt-yield">Debt yield: the companion metric</h2>
+          <p>
+            DSCR tells lenders whether cash flow covers payments.
+            <strong>Debt yield</strong> answers a different question: if the
+            lender had to foreclose, what return would NOI generate relative to
+            the loan amount?
+          </p>
+          <p class="blog-article__formula">Debt Yield = NOI ÷ Loan Amount</p>
+          <p>
+            Most hotel lenders require a minimum debt yield of 10–12%, and this
+            metric often becomes the binding constraint on loan sizing. Your
+            property might clear 1.40x DSCR, but if debt yield sits below the
+            floor, proceeds get cut until both metrics clear.
+          </p>
+
+          <h2 id="global">Global DSCR for multi-property owners</h2>
+          <p>
+            If you own multiple hotels — or have other real estate and business
+            income — lenders may evaluate <strong>Global DSCR</strong> alongside
+            property-level coverage. Banks and SBA lenders use it frequently;
+            CMBS generally underwrites the individual asset because conduit
+            loans are non-recourse.
+          </p>
+
+          <h2 id="stress">How lenders stress-test hotel DSCR</h2>
+          <ul>
+            <li>
+              <strong>Rate stress:</strong> size the loan at 100–150 bps above
+              the note rate.
+            </li>
+            <li>
+              <strong>NOI stress:</strong> test ±10% for stable inputs and ±20%
+              for occupancy and RevPAR.
+            </li>
+            <li>
+              <strong>Occupancy caps:</strong> underwrite at 75–80% even if
+              actual occupancy runs higher.
+            </li>
+          </ul>
+          <p>
+            Run your own stress test before submitting. Model a 15% NOI decline.
+            If you can't clear 1.25x under stress, expect a smaller loan or a
+            request for additional equity.
+          </p>
+
+          <aside class="blog-article__pull" aria-label="Pull quote">
+            <p class="blog-article__pull-kicker">Coverage cushion</p>
+            <p class="blog-article__pull-quote">
+              Cash flow that holds under pessimistic assumptions — not just
+              today's NOI — is what clears hotel underwriting.
+            </p>
+            <p class="blog-article__pull-attr">
+              Bridge Research · Hotel DSCR guide
+            </p>
+          </aside>
+
+          <h2 id="pricing">How DSCR affects pricing and LTV</h2>
+          <p>
+            Coverage doesn't just determine approval — it shapes terms.
+            Comfortable coverage (say 1.45x) typically prices tighter than a
+            deal scraping the minimum. Higher DSCR also unlocks higher LTV,
+            interest-only periods, and more flexible prepayment. Improving DSCR
+            by 0.10x–0.15x before approaching lenders is one of the
+            highest-return activities in deal preparation.
+          </p>
+
+          <h2 id="calculate">How to calculate and present your strongest DSCR</h2>
+          <h3>Step 1: Trailing-12 NOI</h3>
+          <ol>
+            <li>Total revenue (rooms + F&amp;B + other)</li>
+            <li>Minus departmental expenses</li>
+            <li>Minus undistributed operating expenses</li>
+            <li>Minus management fee (3–4% of gross, even if self-managed)</li>
+            <li>Minus fixed charges (taxes, insurance)</li>
+            <li>Minus FF&amp;E reserve (4–5% of gross)</li>
+            <li><strong>Result = underwritten NOI</strong></li>
+          </ol>
+          <h3>Step 2: Debt service at the stressed rate</h3>
+          <p>
+            Don't calculate debt service at the quoted note rate. Use the
+            lender's stressed rate (typically note + 100–150 bps) and the
+            expected amortization schedule.
+          </p>
+          <h3>Step 3: Divide and assess</h3>
+          <p>
+            Clear 1.35x at the stressed rate and you're in a strong position for
+            most hotel programs. Between 1.25x and 1.35x you'll have options
+            with possible pricing premiums. Below 1.25x, consider equity
+            injection, expense reduction, or revenue improvement before
+            applying.
+          </p>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <h3>What is a good DSCR for a hotel loan in 2026?</h3>
+          <p>
+            Most hotel lenders require 1.25x–1.35x for select-service and
+            limited-service properties. Full-service often faces 1.35x–1.50x.
+            CMBS sits at the higher end.
+          </p>
+          <h3>How does hotel DSCR differ from residential DSCR?</h3>
+          <p>
+            Residential uses lease-backed rents and simple expenses. Hotel DSCR
+            uses T-12 operating data, deducts management fees and FF&amp;E
+            reserves, and carries higher minimums because of daily-rate
+            volatility and seasonality.
+          </p>
+          <h3>Why do lenders require debt yield alongside DSCR?</h3>
+          <p>
+            Debt yield (NOI ÷ loan amount) measures return if the lender takes
+            over the property. Hotel lenders typically want 10–12% minimum.
+            Unlike DSCR, debt yield cannot be improved by extending amortization
+            or adding interest-only — so it often caps proceeds first.
+          </p>
+
+          <h2 id="conclusion">The takeaway</h2>
+          <p>
+            Hotel DSCR is not a simple pass-fail number. It shapes loan amount,
+            rate, and structure. Borrowers who secure the best terms calculate
+            DSCR at stressed rates before approaching lenders, account for
+            management fees and FF&amp;E in NOI, run debt yield alongside
+            coverage, and present financials in the format underwriters expect.
+          </p>
+          <p>
+            Ready to see where your hotel's DSCR stands?
+            <a href={calcHref}>Use Bridge's free DSCR Calculator</a>, then
+            <a href={ctaHref}>submit a single application</a> to receive
+            competitive offers from hospitality-focused lenders — typically
+            within 48 hours.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <FinalCta
+      source="blog-article-closing"
+      title="See where your hotel’s DSCR stands."
+      description="Test loan scenarios in the DSCR Calculator, then submit one application for hospitality-focused offers — typically within 48 hours."
+    />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body:has(.blog-article) {
+    background: var(--white);
+  }
+</style>
+
+<style>
+  .blog-article {
+    --blog-read: 52rem;
+    background: var(--white);
+  }
+
+  .blog-article__shell {
+    display: grid;
+    grid-template-columns: minmax(13rem, 15.5rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    width: min(100% - (2 * var(--gutter)), 84rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 4vw, 3.25rem) 3rem;
+    align-items: start;
+  }
+
+  .blog-article__rail {
+    position: sticky;
+    top: 5.5rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .blog-article__toc,
+  .blog-article__tool {
+    background: var(--white);
+    border: var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.05rem 0.95rem;
+  }
+
+  .blog-article__toc h2,
+  .blog-article__tool h2,
+  .blog-article__takeaways h2 {
+    margin: 0 0 0.55rem;
+    color: var(--slate-600);
+    font-family: var(--font-sans);
+    font-size: var(--type-label);
+    font-weight: 640;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .blog-article__toc ol {
+    margin: 0;
+    padding-left: 1.1em;
+    font-size: 0.875rem;
+  }
+
+  .blog-article__toc li {
+    margin: 0.4em 0;
+  }
+
+  .blog-article__toc a {
+    color: var(--ink-900);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .blog-article__toc a:hover {
+    color: var(--blue-700);
+  }
+
+  .blog-article__tool p {
+    margin: 0 0 0.85rem;
+    color: var(--slate-600);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .blog-article__tool :global(.button) {
+    width: 100%;
+  }
+
+  .blog-article__copy {
+    min-width: 0;
+    max-width: var(--blog-read);
+  }
+
+  .blog-article__hero {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: var(--border-hairline);
+  }
+
+  .blog-article__title {
+    margin: 0.75rem 0 0;
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .blog-article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin-top: 1.1rem;
+    color: var(--slate-600);
+    font-size: 0.84375rem;
+  }
+
+  .blog-article__dot::before {
+    content: "·";
+    margin-right: 0.85rem;
+    color: rgb(83 87 96 / 55%);
+  }
+
+  .blog-article__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border: var(--border-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--slate-650);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .blog-article__takeaways {
+    margin: 0 0 2.25rem;
+    padding: 1.15rem 1.25rem;
+    border: var(--border-hairline);
+    border-left: 2px solid var(--gold-500);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--ivory-50);
+  }
+
+  .blog-article__takeaways ol {
+    margin: 0;
+    padding-left: 1.1em;
+    color: var(--ink-900);
+    font-size: 1.02rem;
+    font-weight: 550;
+  }
+
+  .blog-article__takeaways li {
+    margin: 0.45em 0;
+  }
+
+  .blog-article__prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .blog-article__prose > :first-child {
+    margin-top: 0;
+  }
+
+  .blog-article__prose h2 {
+    margin: 2.75em 0 0.55em;
+    padding-top: 1.35em;
+    border-top: var(--border-hairline);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    scroll-margin-top: 6rem;
+  }
+
+  .blog-article__prose h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .blog-article__prose h3 {
+    margin: 1.65em 0 0.45em;
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+
+  .blog-article__prose p {
+    margin: 0 0 1.15em;
+    color: var(--slate-700);
+  }
+
+  .blog-article__prose ul,
+  .blog-article__prose ol {
+    margin: 0 0 1.45em;
+    padding-left: 1.35rem;
+    border-left: 2px solid var(--stone-100);
+    color: var(--slate-700);
+  }
+
+  .blog-article__prose li {
+    margin: 0.4em 0;
+  }
+
+  .blog-article__prose strong {
+    color: var(--ink-900);
+    font-weight: 650;
+  }
+
+  .blog-article__prose a {
+    color: var(--blue-700);
+    text-underline-offset: 3px;
+  }
+
+  .blog-article__formula {
+    margin: 0 0 1.35em;
+    padding: 1rem 1.15rem;
+    border-left: 2px solid var(--gold-500);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--ivory-50);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .blog-article__table {
+    margin: 0 0 1.5em;
+    overflow-x: auto;
+  }
+
+  .blog-article__table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .blog-article__table th {
+    padding: 0 1rem 0.625rem 0;
+    border-bottom: var(--border-hairline);
+    color: var(--slate-600);
+    font-size: 0.59375rem;
+    font-weight: 640;
+    letter-spacing: 0.18em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .blog-article__table td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: var(--border-hairline);
+    color: var(--slate-700);
+    vertical-align: top;
+  }
+
+  .blog-article__table td:first-child {
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .blog-article__table td:nth-child(2) {
+    color: var(--ink-900);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .blog-article__pull {
+    margin: 2.5rem 0;
+    padding: 1.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--navy-950);
+    color: var(--text-inverse);
+  }
+
+  .blog-article__pull-kicker {
+    margin: 0;
+    color: var(--steel-light);
+    font-size: var(--type-label);
+    font-weight: 640;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .blog-article__pull-quote {
+    margin: 0.65rem 0 0.85rem;
+    max-width: 28ch;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-style: italic;
+    font-weight: 570;
+    line-height: 1.2;
+  }
+
+  .blog-article__pull-attr {
+    margin: 0;
+    color: var(--steel-light);
+    font-size: 0.8125rem;
+  }
+
+  .blog-article :global(.final-cta) {
+    background: var(--white);
+  }
+
+  @media (max-width: 56rem) {
+    .blog-article__shell {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-article__rail {
+      position: static;
+    }
+
+    .blog-article__copy {
+      max-width: none;
+    }
+  }
+</style>
