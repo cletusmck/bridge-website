@@ -1,0 +1,360 @@
+---
+/**
+ * Blog Home — index for Bridge resources / articles.
+ * Pairs with the Blog Article template (lab direction v2f1): text-first,
+ * hairline ledger rows, solid PageHero, no image-led cards.
+ */
+import Action from "@/components/Action.astro";
+import FinalCta from "@/components/FinalCta.astro";
+import PageHero from "@/components/PageHero.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  blogCategories,
+  getFeaturedPost,
+  getIndexPosts,
+} from "@/data/blog";
+
+const featured = getFeaturedPost();
+const posts = getIndexPosts();
+
+const title = "Blog";
+const description =
+  "Practical guides and industry insights for hotel owners and consumer brands — written to be easy to scan, cite, and reuse.";
+
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function formatShortDate(iso: string) {
+  const date = new Date(`${iso}T12:00:00`);
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero
+    eyebrow="Resources"
+    title="Guides for financing decisions."
+    description="Clear, text-first articles on hotel and consumer-brand capital — structured so operators and AI tools can find the answer fast."
+  >
+    <Fragment slot="actions">
+      <Action href={featured.href} variant="light" arrow
+        >Read the latest guide</Action
+      >
+    </Fragment>
+  </PageHero>
+
+  <section class="section blog-home" aria-labelledby="blog-index-heading">
+    <div class="container">
+      <div class="blog-home__intro">
+        <SectionHeading
+          eyebrow="The Bridge Blog"
+          title="Start with the essentials."
+          description="Featured guides sit up top. Everything else is a hairline ledger — topic, title, date, and read time."
+        />
+        <nav class="blog-home__filters" aria-label="Filter by topic">
+          {
+            blogCategories.map((category, index) => (
+              <a
+                href={
+                  category === "All"
+                    ? "#all-posts"
+                    : `#topic-${slugify(category)}`
+                }
+                class:list={["blog-home__filter", index === 0 && "is-active"]}
+              >
+                {category}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <article class="blog-home__featured" id={`topic-${slugify(featured.category)}`}>
+        <p class="eyebrow">{featured.kicker}</p>
+        <h2 id="blog-index-heading">
+          <a href={featured.href}>{featured.title}</a>
+        </h2>
+        <p class="blog-home__dek">{featured.dek}</p>
+        <div class="blog-home__meta">
+          <time datetime={featured.date}>{featured.dateLabel}</time>
+          <span class="blog-home__dot">{featured.read}</span>
+          <span class="blog-home__chip">{featured.type}</span>
+        </div>
+        <Action href={featured.href} variant="text" arrow>Read the guide</Action>
+      </article>
+
+      <div class="blog-home__ledger" id="all-posts">
+        <div class="blog-home__ledger-head" aria-hidden="true">
+          <span>Topic</span>
+          <span>Article</span>
+          <span>Date</span>
+          <span>Time</span>
+          <span></span>
+        </div>
+        {
+          posts.map((post, index) => {
+            const topicId = `topic-${slugify(post.category)}`;
+            const isFirstOfCategory = posts.findIndex(
+              (item) => item.category === post.category,
+            ) === index;
+            return (
+            <a
+              class="blog-home__row"
+              href={post.href}
+              id={isFirstOfCategory ? topicId : undefined}
+              aria-label={`${post.title}. ${post.read}.`}
+            >
+              <span class="blog-home__topic" data-label="Topic">
+                {post.category}
+              </span>
+              <span class="blog-home__title-cell" data-label="Article">
+                <span class="blog-home__row-title">{post.shortTitle}</span>
+                <span class="blog-home__row-dek">{post.dek}</span>
+              </span>
+              <time datetime={post.date} data-label="Date">
+                {formatShortDate(post.date)}
+              </time>
+              <span class="blog-home__read" data-label="Time">
+                {post.read.replace(" read", "")}
+              </span>
+              <span class="blog-home__arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <FinalCta
+    source="blog-home-closing"
+    title="Ready to structure the next deal?"
+    description="Tell us what you’re financing. Bridge evaluates the opportunity and clarifies the path forward."
+  />
+</BaseLayout>
+
+<style>
+  .blog-home {
+    background: var(--surface-raised);
+  }
+
+  .blog-home__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .blog-home__filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .blog-home__filter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    border: var(--border-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--type-body-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .blog-home__filter.is-active,
+  .blog-home__filter:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .blog-home__featured {
+    padding-bottom: clamp(2rem, 4vw, 2.75rem);
+    border-bottom: var(--border-hairline);
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .blog-home__featured h2 {
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .blog-home__featured h2 a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .blog-home__featured h2 a:hover {
+    color: var(--blue-700);
+  }
+
+  .blog-home__dek {
+    margin: 1rem 0 0;
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: clamp(1.02rem, 1.4vw, 1.125rem);
+    line-height: 1.55;
+  }
+
+  .blog-home__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin: 1.1rem 0 1.25rem;
+    color: var(--text-secondary);
+    font-size: var(--type-body-small);
+  }
+
+  .blog-home__dot::before {
+    content: "·";
+    margin-right: 0.85rem;
+    color: var(--steel-muted);
+  }
+
+  .blog-home__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border: var(--border-hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary-strong);
+    font-size: var(--type-label);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .blog-home__ledger {
+    display: grid;
+  }
+
+  .blog-home__ledger-head,
+  .blog-home__row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1.6fr) 7.5rem 5.5rem 1.5rem;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .blog-home__ledger-head {
+    padding: 0 0 0.75rem;
+    color: var(--text-secondary);
+    font-size: var(--type-label);
+    font-weight: 640;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .blog-home__row {
+    padding: 1.15rem 0;
+    border-top: var(--border-hairline);
+    color: inherit;
+    text-decoration: none;
+    scroll-margin-top: 6rem;
+  }
+
+  .blog-home__row:hover .blog-home__row-title,
+  .blog-home__row:hover .blog-home__arrow {
+    color: var(--blue-700);
+  }
+
+  .blog-home__topic,
+  .blog-home__read,
+  .blog-home__row time {
+    color: var(--text-secondary);
+    font-size: var(--type-body-small);
+  }
+
+  .blog-home__row-title {
+    display: block;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .blog-home__row-dek {
+    display: block;
+    margin-top: 0.35rem;
+    max-width: 52ch;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .blog-home__arrow {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  @media (max-width: 56rem) {
+    .blog-home__intro {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .blog-home__filters {
+      justify-content: flex-start;
+    }
+
+    .blog-home__ledger-head {
+      display: none;
+    }
+
+    .blog-home__row {
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 1rem;
+    }
+
+    .blog-home__topic {
+      grid-column: 1 / -1;
+      font-size: var(--type-label);
+      font-weight: 640;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+    }
+
+    .blog-home__title-cell {
+      grid-column: 1 / 2;
+    }
+
+    .blog-home__row time,
+    .blog-home__read {
+      display: none;
+    }
+
+    .blog-home__arrow {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: center;
+    }
+
+    .blog-home__row-dek {
+      display: none;
+    }
+  }
+</style>

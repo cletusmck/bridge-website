@@ -75,6 +75,11 @@ const ctaHref = applicationHref("blog-article");
 
       <div class="blog-article__copy">
         <header class="blog-article__hero">
+          <p class="blog-article__crumb">
+            <a href="/blog">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span>Guide</span>
+          </p>
           <p class="eyebrow">{article.kicker}</p>
           <h1 class="blog-article__title">{article.headline}</h1>
           <p class="lede">{article.dek}</p>
@@ -348,6 +353,17 @@ const ctaHref = applicationHref("blog-article");
       </div>
     </div>
 
+    <section class="blog-article__related" aria-labelledby="related-heading">
+      <div class="blog-article__related-inner">
+        <p class="eyebrow">From the Bridge Blog</p>
+        <h2 id="related-heading" class="blog-article__related-title">Keep reading</h2>
+        <p class="blog-article__related-copy">
+          Browse practical guides for hotel owners and consumer brands.
+        </p>
+        <Action href="/blog" variant="text" arrow>View all articles</Action>
+      </div>
+    </section>
+
     <FinalCta
       source="blog-article-closing"
       title="See where your hotel’s DSCR stands."
@@ -471,7 +487,7 @@ const ctaHref = applicationHref("blog-article");
   .blog-article__dot::before {
     content: "·";
     margin-right: 0.85rem;
-    color: rgb(83 87 96 / 55%);
+    color: var(--steel-muted);
   }
 
   .blog-article__chip {
@@ -648,7 +664,7 @@ const ctaHref = applicationHref("blog-article");
   .blog-article__pull-quote {
     margin: 0.65rem 0 0.85rem;
     max-width: 28ch;
-    color: #fff;
+    color: var(--text-inverse);
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     font-style: italic;
@@ -660,6 +676,51 @@ const ctaHref = applicationHref("blog-article");
     margin: 0;
     color: var(--steel-light);
     font-size: 0.8125rem;
+  }
+
+
+  .blog-article__crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: var(--type-body-small);
+    font-weight: 600;
+  }
+
+  .blog-article__crumb a {
+    color: var(--blue-700);
+    text-decoration: none;
+  }
+
+  .blog-article__crumb a:hover {
+    color: var(--blue-600);
+  }
+
+  .blog-article__related {
+    background: var(--surface-page);
+    border-top: var(--border-hairline);
+  }
+
+  .blog-article__related-inner {
+    width: min(100% - (2 * var(--gutter)), var(--blog-read));
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .blog-article__related-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .blog-article__related-copy {
+    margin: 0.75rem 0 1.1rem;
+    max-width: 42ch;
+    color: var(--text-secondary);
   }
 
   .blog-article :global(.final-cta) {

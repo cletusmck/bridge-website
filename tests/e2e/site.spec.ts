@@ -10,6 +10,8 @@ const productionRoutes = [
   { name: "story-triumph-systems", path: "/success-stories/triumph-systems" },
   { name: "how-it-works", path: "/how-it-works" },
   { name: "about", path: "/about" },
+  { name: "blog", path: "/blog" },
+  { name: "blog-article", path: "/blog-article" },
   { name: "contact", path: "/contact" },
   { name: "not-found", path: "/does-not-exist" },
 ] as const;
